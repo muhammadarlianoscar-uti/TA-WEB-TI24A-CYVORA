@@ -1,8 +1,8 @@
 import 'dotenv/config';
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
-import { AppModule } from './app.module';
-import { GlobalExceptionFilter } from './errors';
+import { AppModule } from './app.module.js';
+import { GlobalExceptionFilter } from './errors.js';
 
 export async function bootstrap() {
   const app = await NestFactory.create(AppModule);

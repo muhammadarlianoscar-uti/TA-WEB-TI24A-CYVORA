@@ -1,3 +1,3 @@
-import { bootstrap } from './api/main';
+import { bootstrap } from './api/main.js';
 
-bootstrap();
+await bootstrap();

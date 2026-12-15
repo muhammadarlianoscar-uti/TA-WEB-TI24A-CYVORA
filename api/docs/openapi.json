@@ -1,0 +1,8 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ventry Event & E-Ticketing API",
+    "version": "1.0.0",
+    "description": "Dokumentasi REST API Backend Ventry"
+  }
+}

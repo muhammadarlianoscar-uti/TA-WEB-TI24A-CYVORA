@@ -30,3 +30,17 @@ body {
 .animate-fade-in {
   animation: fadeIn 0.25s ease-out both;
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+* {
+  scrollbar-color: #334155 #020617;
+  scrollbar-width: thin;
+}

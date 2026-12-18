@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShoppingBag, Ticket, User as UserIcon } from 'lucide-react';
+import { LogOut, ShoppingBag, Ticket, User as UserIcon } from 'lucide-react';
 import { UserProfile } from '../types/ventry';
 
 export type ActivePage = 'catalog' | 'detail' | 'auth' | 'tickets';
@@ -19,6 +19,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   cartCount,
   onOpenCart,
   user,
+  onLogout,
 }) => {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
@@ -94,6 +95,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                   {user.role}
                 </p>
               </div>
+              <button
+                type="button"
+                onClick={onLogout}
+                title="Keluar"
+                className="ml-1 rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-red-400"
+              >
+                <LogOut className="h-4 w-4" />
+              </button>
             </div>
           ) : (
             <button

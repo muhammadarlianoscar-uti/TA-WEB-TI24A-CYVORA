@@ -21,6 +21,7 @@ model User {
   role        String   @default("USER") // Pilihan: USER, STAFF, ADMIN
   orders      Order[]
   tickets     Ticket[]
-  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 

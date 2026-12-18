@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
+import { Download } from 'lucide-react';
 
 interface QrCodeCanvasProps {
   value: string;
@@ -51,10 +52,22 @@ export const QrCodeCanvas: React.FC<QrCodeCanvasProps> = ({
   }
 
   return (
+    <div className="flex flex-col items-center gap-2">
     <canvas
       ref={canvasRef}
       className="rounded-lg border border-slate-200 bg-white p-1"
       aria-label={`QR Code untuk tiket ${value}`}
     />
+    {allowDownload && (
+        <button
+          type="button"
+          onClick={handleDownload}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
+        >
+          <Download className="h-3.5 w-3.5" />
+          Unduh PNG
+        </button>
+      )}
+    </div>
   );
 };

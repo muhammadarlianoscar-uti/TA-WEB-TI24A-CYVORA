@@ -1,10 +1,13 @@
 import { initializeApp, getApps, FirebaseApp } from 'firebase/app';
-import { getAuth, Auth } from 'firebase/auth';
 import firebaseConfig from '../../firebase-applet-config.json';
 import {
+  getAuth,
+  Auth,  
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signOut,
+  onAuthStateChanged,
+  User,
 } from 'firebase/auth';
 
 const isConfigured =
@@ -33,4 +36,9 @@ export async function firebaseSignUp(email: string, password: string) {
 export async function firebaseLogout() {
   if (!auth) return;
   await signOut(auth);
+}
+
+export function listenAuthState(callback: (user: User | null) => void) {
+  if (!auth) return () => {};
+  return onAuthStateChanged(auth, callback);
 }

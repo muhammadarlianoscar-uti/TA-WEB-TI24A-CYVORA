@@ -35,5 +35,6 @@ model EventCategory {
 
 model Event {
   id          String        @id @default(cuid())
+  title       String
   
 }

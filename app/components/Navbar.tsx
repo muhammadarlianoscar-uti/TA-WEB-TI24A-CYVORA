@@ -1,5 +1,5 @@
 import React from 'react';
-import { Ticket } from 'lucide-react';
+import { ShoppingBag, Ticket } from 'lucide-react';
 import { UserProfile } from '../types/ventry';
 
 export type ActivePage = 'catalog' | 'detail' | 'auth' | 'tickets';
@@ -16,6 +16,8 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   activePage,  
   onNavigate,
+  cartCount,
+  onOpenCart,
 }) => {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
@@ -34,7 +36,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             VEN<span className="text-orange-500">TRY</span>
           </span>
         </button>
-        
+
         {/* Navigasi desktop */}
         <nav className="hidden items-center gap-6 md:flex">
           <button
@@ -61,6 +63,26 @@ export const Navbar: React.FC<NavbarProps> = ({
             Tiket Saya
           </button>
         </nav>
+
+        {/* Aksi kanan desktop — tombol keranjang dan badge jumlah item */}
+        <div className="hidden items-center gap-3 md:flex">
+          <button
+            type="button"
+            onClick={onOpenCart}
+            className="relative inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm font-medium text-slate-200 hover:border-orange-500/60 hover:text-white"
+            aria-label="Buka keranjang belanja"
+          >
+            <ShoppingBag className="h-4 w-4" />
+            <span>Keranjang</span>
+            
+            {/* Tampilkan badge hanya jika ada item di keranjang */}
+            {cartCount > 0 && (
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-500 px-1.5 text-xs font-bold text-slate-950">
+                {cartCount}
+              </span>
+            )}
+          </button>
+        </div>
       </div>
     </header>
   );

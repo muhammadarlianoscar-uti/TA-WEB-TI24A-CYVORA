@@ -98,5 +98,6 @@ model Ticket {
   status       String     @default("VALID") // VALID, USED, CANCELLED
   checkedInAt  DateTime?
   orderId      String
+  order        Order      @relation(fields: [orderId], references: [id])
   
 }

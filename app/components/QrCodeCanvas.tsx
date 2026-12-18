@@ -4,11 +4,14 @@ import QRCode from 'qrcode';
 interface QrCodeCanvasProps {
   value: string;
   size?: number;
+//   Menampilkan tombol unduh PNG jika bernilai true 
+  allowDownload?: boolean;
 }
 
 export const QrCodeCanvas: React.FC<QrCodeCanvasProps> = ({
   value,
   size = 160,
+  allowDownload = false,
 }) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -28,6 +31,16 @@ export const QrCodeCanvas: React.FC<QrCodeCanvasProps> = ({
       },
     );
   }, [value, size]);
+
+//   Konversi canvas ke gambar PNG lalu picu unduhan otomatis di browser
+  const handleDownload = () => {
+    if (!canvasRef.current) return;
+    const url = canvasRef.current.toDataURL('image/png');
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${value}.png`;
+    link.click();
+  };
 
   if (error) {
     return (

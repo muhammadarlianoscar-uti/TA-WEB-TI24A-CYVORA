@@ -77,5 +77,6 @@ model Order {
   eventId       String
   event         Event       @relation(fields: [eventId], references: [id])
   items         OrderItem[]
+  tickets       Ticket[]
   
 }

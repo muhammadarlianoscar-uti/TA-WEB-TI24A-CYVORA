@@ -87,5 +87,6 @@ model OrderItem {
   unitPrice    Int
   orderId      String
   order        Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  ticketTierId String
   
 }

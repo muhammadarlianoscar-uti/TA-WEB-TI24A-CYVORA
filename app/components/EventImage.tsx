@@ -1,3 +1,5 @@
+import React from 'react';
+
 const localPosters = import.meta.glob('../assets/images/*.jpg', {
   eager: true,
   import: 'default',
@@ -10,3 +12,24 @@ export function resolveEventImage(src: string): string {
   );
   return matchKey ? localPosters[matchKey] : src;
 }
+
+interface EventImageProps {
+  src: string;
+  alt: string;
+  className?: string;
+}
+
+export const EventImage: React.FC<EventImageProps> = ({
+  src,
+  alt,
+  className = '',
+}) => {
+  return (
+    <img
+      src={resolveEventImage(src)}
+      alt={alt}
+      loading="lazy"
+      className={`object-cover ${className}`}
+    />
+  );
+};

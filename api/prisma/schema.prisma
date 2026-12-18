@@ -31,3 +31,9 @@ model EventCategory {
   slug   String  @unique
   events Event[]
 }
+
+
+model Event {
+  id          String        @id @default(cuid())
+  
+}

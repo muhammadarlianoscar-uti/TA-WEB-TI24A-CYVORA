@@ -28,5 +28,6 @@ model User {
 model EventCategory {
   id     String  @id @default(cuid())
   name   String  @unique
+  slug   String  @unique
   
 }

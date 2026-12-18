@@ -73,5 +73,6 @@ model Order {
   totalAmount   Int
   paymentStatus String      @default("PAID")
   userId        String?
+  user          User?       @relation(fields: [userId], references: [id])
   
 }

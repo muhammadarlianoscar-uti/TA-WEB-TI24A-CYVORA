@@ -8,7 +8,10 @@ export const Input = React.forwardRef<
   <input
     type={type}
     ref={ref}
-    className={cn(className)}
+    className={cn(
+      'flex h-10 w-full rounded-xl',
+      className,
+    )}
     {...props}
   />
 ));

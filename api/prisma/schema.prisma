@@ -105,3 +105,8 @@ model Ticket {
   user         User?      @relation(fields: [userId], references: [id])
   createdAt    DateTime   @default(now())
 }
+
+model SiteSetting {
+  id          String @id @default("default")
+  
+}

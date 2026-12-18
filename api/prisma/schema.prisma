@@ -25,3 +25,7 @@ model User {
   updatedAt   DateTime @updatedAt
 }
 
+model EventCategory {
+  id     String  @id @default(cuid())
+ 
+}

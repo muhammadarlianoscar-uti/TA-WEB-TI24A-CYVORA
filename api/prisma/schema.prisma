@@ -90,3 +90,8 @@ model OrderItem {
   ticketTierId String
   ticketTier   TicketTier @relation(fields: [ticketTierId], references: [id])
 }
+
+model Ticket {
+  id           String     @id @default(cuid())
+  
+}

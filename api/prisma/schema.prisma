@@ -80,3 +80,8 @@ model Order {
   tickets       Ticket[]
   createdAt     DateTime    @default(now())
 }
+
+model OrderItem {
+  id           String     @id @default(cuid())
+  
+}

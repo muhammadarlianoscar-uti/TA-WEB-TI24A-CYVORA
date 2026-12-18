@@ -68,5 +68,6 @@ model Order {
   id            String      @id @default(cuid())
   orderCode     String      @unique
   buyerName     String
+  buyerEmail    String
   
 }

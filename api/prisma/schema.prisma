@@ -75,5 +75,6 @@ model Order {
   userId        String?
   user          User?       @relation(fields: [userId], references: [id])
   eventId       String
+  event         Event       @relation(fields: [eventId], references: [id])
   
 }

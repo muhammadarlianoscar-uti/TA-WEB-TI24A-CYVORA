@@ -93,5 +93,6 @@ model OrderItem {
 
 model Ticket {
   id           String     @id @default(cuid())
-  
+  ticketCode   String     @unique
+ 
 }

@@ -60,5 +60,6 @@ model TicketTier {
   sold       Int         @default(0)
   eventId    String
   event      Event       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  orderItems OrderItem[]
   
 }

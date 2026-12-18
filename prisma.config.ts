@@ -1,4 +1,3 @@
-// prisma.config.ts
 import path from 'node:path';
 import { defineConfig } from 'prisma/config';
 

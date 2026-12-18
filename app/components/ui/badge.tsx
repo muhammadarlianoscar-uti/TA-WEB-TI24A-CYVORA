@@ -25,5 +25,6 @@ export interface BadgeProps
 export const Badge: React.FC<BadgeProps> = ({ className, variant, ...props }) => (
   <span className={cn(badgeVariants({ variant }), className)} {...props} />
 );
+Badge.displayName = 'Badge'; 
 
-export { badgeVariants }; 
+export { badgeVariants };

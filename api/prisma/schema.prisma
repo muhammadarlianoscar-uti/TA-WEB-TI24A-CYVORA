@@ -43,5 +43,6 @@ model Event {
   eventDate   DateTime
   posterUrl   String
   isFeatured  Boolean       @default(false)
+  status      String        @default("PUBLISHED")
   
 }

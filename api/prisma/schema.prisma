@@ -61,5 +61,5 @@ model TicketTier {
   eventId    String
   event      Event       @relation(fields: [eventId], references: [id], onDelete: Cascade)
   orderItems OrderItem[]
-  
+  tickets    Ticket[]
 }

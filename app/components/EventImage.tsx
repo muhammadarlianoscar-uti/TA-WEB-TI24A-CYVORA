@@ -1,6 +1,6 @@
-import React from 'react';
+import React { useState } from 'react';
 
-const localPosters = import.meta.glob('../assets/images/*.jpg', {
+const localPosters = import.meta.glob('../assets/images/*.webp', {
   eager: true,
   import: 'default',
 }) as Record<string, string>;
@@ -24,12 +24,22 @@ export const EventImage: React.FC<EventImageProps> = ({
   alt,
   className = '',
 }) => {
+    const [loaded, setLoaded] = useState(false);
+
   return (
-    <img
-      src={resolveEventImage(src)}
-      alt={alt}
-      loading="lazy"
-      className={`object-cover ${className}`}
+    <div className={`relative overflow-hidden bg-slate-800 ${className}`}>
+      {!loaded && (
+        <div className="absolute inset-0 animate-pulse bg-slate-800" />
+      )}
+      <img
+        src={resolveEventImage(src)}
+        alt={alt}
+        loading="lazy"
+        onLoad={() => setLoaded(true)}
+        className={`h-full w-full object-cover transition-opacity duration-300 ${
+          loaded ? 'opacity-100' : 'opacity-0'
+        }`}
     />
+   </div> 
   );
 };

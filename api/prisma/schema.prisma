@@ -39,5 +39,6 @@ model Event {
   slug        String        @unique
   description String
   venue       String
+  city        String
   
 }

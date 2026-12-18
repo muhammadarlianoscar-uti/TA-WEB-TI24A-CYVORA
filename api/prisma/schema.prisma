@@ -19,6 +19,8 @@ model User {
   password    String?
   firebaseUid String?  @unique
   role        String   @default("USER") // Pilihan: USER, STAFF, ADMIN
+  orders      Order[]
+  tickets     Ticket[]
   
 }
 

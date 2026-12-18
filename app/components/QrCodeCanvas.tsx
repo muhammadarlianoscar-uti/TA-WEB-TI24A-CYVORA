@@ -29,6 +29,14 @@ export const QrCodeCanvas: React.FC<QrCodeCanvasProps> = ({
     );
   }, [value, size]);
 
+  if (error) {
+    return (
+      <div className="rounded-lg border border-red-500/40 bg-red-950/30 p-3 text-xs text-red-300">
+        {error}
+      </div>
+    );
+  }
+
   return (
     <canvas
       ref={canvasRef}

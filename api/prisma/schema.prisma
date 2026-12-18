@@ -74,5 +74,6 @@ model Order {
   paymentStatus String      @default("PAID")
   userId        String?
   user          User?       @relation(fields: [userId], references: [id])
+  eventId       String
   
 }

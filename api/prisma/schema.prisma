@@ -96,5 +96,6 @@ model Ticket {
   ticketCode   String     @unique
   holderName   String
   status       String     @default("VALID") // VALID, USED, CANCELLED
+  checkedInAt  DateTime?
   
 }

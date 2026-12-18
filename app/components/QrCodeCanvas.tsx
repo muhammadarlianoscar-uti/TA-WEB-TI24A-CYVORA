@@ -16,8 +16,16 @@ export const QrCodeCanvas: React.FC<QrCodeCanvasProps> = ({
     if (!canvasRef.current || !value) return;
     QRCode.toCanvas(canvasRef.current, value, {
       width: size,
+      margin: 2,
+      color: { dark: '#0f172a', light: '#ffffff' },
     });
   }, [value, size]);
 
-  return <canvas width={size} height={size} />;
+  return (
+    <canvas
+      ref={canvasRef}
+      className="rounded-lg border border-slate-200 bg-white p-1"
+      aria-label={`QR Code untuk tiket ${value}`}
+    />
+  );
 };

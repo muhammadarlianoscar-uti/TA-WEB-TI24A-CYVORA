@@ -143,8 +143,36 @@ export const Navbar: React.FC<NavbarProps> = ({
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-
       </div>
+
+      {/* Dropdown navigasi mobile — otomatis tertutup setelah opsi dipilih */}
+      {mobileOpen && (
+         <div className="border-t border-slate-800 bg-slate-950 px-4 py-3 md:hidden">
+           <div className="flex flex-col gap-2">
+             <button
+               type="button"
+               onClick={() => {
+                 onNavigate('catalog');
+                 setMobileOpen(false);
+               }}
+               className="rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-200 hover:bg-slate-900"
+             >
+               Katalog Acara
+             </button>
+             <button
+               type="button"
+               onClick={() => {
+                 onNavigate('tickets');
+                 setMobileOpen(false);
+               }}
+               className="rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-200 hover:bg-slate-900"
+             >
+               Tiket Saya
+             </button>
+           </div>
+         </div>
+       )}
+
     </header>
   );
 };

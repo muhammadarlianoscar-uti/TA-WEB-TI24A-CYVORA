@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShoppingBag, Ticket } from 'lucide-react';
+import { ShoppingBag, Ticket, User as UserIcon } from 'lucide-react';
 import { UserProfile } from '../types/ventry';
 
 export type ActivePage = 'catalog' | 'detail' | 'auth' | 'tickets';
@@ -18,6 +18,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigate,
   cartCount,
   onOpenCart,
+  user,
 }) => {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
@@ -82,6 +83,27 @@ export const Navbar: React.FC<NavbarProps> = ({
               </span>
             )}
           </button>
+
+          {/* Info profil jika sudah login, tombol masuk jika belum */}
+          {user ? (
+            <div className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5">
+              <UserIcon className="h-4 w-4 text-orange-400" />
+              <div className="text-left leading-tight">
+                <p className="text-xs font-semibold text-white">{user.name}</p>
+                <p className="text-[10px] font-medium text-orange-400">
+                  {user.role}
+                </p>
+              </div>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onNavigate('auth')}
+              className="rounded-xl bg-orange-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-orange-400"
+            >
+              Masuk
+            </button>
+          )}
         </div>
       </div>
     </header>

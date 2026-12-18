@@ -169,6 +169,32 @@ export const Navbar: React.FC<NavbarProps> = ({
              >
                Tiket Saya
              </button>
+
+             {/* Tombol sesi menyesuaikan status login pengguna */}
+             {user ? (
+               <button
+                 type="button"
+                 onClick={() => {
+                   onLogout();
+                   setMobileOpen(false);
+                 }}
+                 className="rounded-lg px-3 py-2 text-left text-sm font-medium text-red-400 hover:bg-slate-900"
+               >
+                 Keluar ({user.name})
+               </button>
+             ) : (
+               <button
+                 type="button"
+                 onClick={() => {
+                   onNavigate('auth');
+                   setMobileOpen(false);
+                 }}
+                 className="mt-1 rounded-lg bg-orange-500 px-3 py-2 text-center text-sm font-semibold text-slate-950"
+               >
+                 Masuk / Daftar
+               </button>
+             )}
+
            </div>
          </div>
        )}

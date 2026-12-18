@@ -58,5 +58,6 @@ model TicketTier {
   price      Int
   quota      Int
   sold       Int         @default(0)
+  eventId    String
   
 }

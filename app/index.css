@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --ventry-bg: #020617;
+  --ventry-surface: #0f172a;
+  --ventry-border: #1e293b;
+  --ventry-accent: #f97316;
+  --ventry-accent-hover: #ea580c;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--ventry-bg);
+  color: #f8fafc;
+  overflow-x: hidden;
+}

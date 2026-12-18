@@ -54,5 +54,6 @@ model Event {
 
 model TicketTier {
   id         String      @id @default(cuid())
+  name       String      // Contoh: Regular, VIP, VVIP
   
 }

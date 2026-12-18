@@ -48,5 +48,6 @@ model Event {
   category    EventCategory @relation(fields: [categoryId], references: [id])
   tiers       TicketTier[]
   orders      Order[]
+  createdAt   DateTime      @default(now())
   
 }

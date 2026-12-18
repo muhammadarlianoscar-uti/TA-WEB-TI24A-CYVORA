@@ -63,3 +63,8 @@ model TicketTier {
   orderItems OrderItem[]
   tickets    Ticket[]
 }
+
+model Order {
+  id            String      @id @default(cuid())
+  
+}

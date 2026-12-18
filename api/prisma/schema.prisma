@@ -83,5 +83,6 @@ model Order {
 
 model OrderItem {
   id           String     @id @default(cuid())
+  quantity     Int
   
 }

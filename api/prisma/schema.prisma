@@ -49,5 +49,5 @@ model Event {
   tiers       TicketTier[]
   orders      Order[]
   createdAt   DateTime      @default(now())
-  
+  updatedAt   DateTime      @updatedAt
 }

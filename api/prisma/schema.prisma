@@ -57,5 +57,6 @@ model TicketTier {
   name       String      // Contoh: Regular, VIP, VVIP
   price      Int
   quota      Int
+  sold       Int         @default(0)
   
 }

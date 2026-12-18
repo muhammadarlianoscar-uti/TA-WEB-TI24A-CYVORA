@@ -78,5 +78,5 @@ model Order {
   event         Event       @relation(fields: [eventId], references: [id])
   items         OrderItem[]
   tickets       Ticket[]
-  
+  createdAt     DateTime    @default(now())
 }

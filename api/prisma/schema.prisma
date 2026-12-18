@@ -47,5 +47,6 @@ model Event {
   categoryId  String
   category    EventCategory @relation(fields: [categoryId], references: [id])
   tiers       TicketTier[]
+  orders      Order[]
   
 }

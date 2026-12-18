@@ -45,5 +45,6 @@ model Event {
   isFeatured  Boolean       @default(false)
   status      String        @default("PUBLISHED")
   categoryId  String
+  category    EventCategory @relation(fields: [categoryId], references: [id])
   
 }

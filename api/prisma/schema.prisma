@@ -99,5 +99,6 @@ model Ticket {
   checkedInAt  DateTime?
   orderId      String
   order        Order      @relation(fields: [orderId], references: [id])
+  ticketTierId String
   
 }

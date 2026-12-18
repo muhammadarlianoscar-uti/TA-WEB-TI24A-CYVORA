@@ -109,5 +109,6 @@ model Ticket {
 model SiteSetting {
   id          String @id @default("default")
   siteName    String @default("Ventry")
+  heroTitle   String @default("Temukan Konser & Festival Terbaik")
   
 }

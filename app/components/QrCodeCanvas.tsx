@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 
 interface QrCodeCanvasProps {
@@ -11,14 +11,22 @@ export const QrCodeCanvas: React.FC<QrCodeCanvasProps> = ({
   size = 160,
 }) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
+    const [error, setError] = useState<string | null>(null);
 
+ // Render ulang QR Code ke dalam elemen canvas setiap kali value atau size berubah
   useEffect(() => {
     if (!canvasRef.current || !value) return;
+
+    setError(null);
     QRCode.toCanvas(canvasRef.current, value, {
       width: size,
       margin: 2,
       color: { dark: '#0f172a', light: '#ffffff' },
-    });
+    },
+    (err) => {
+        if (err) setError('Gagal membuat QR Code');
+      },
+    );
   }, [value, size]);
 
   return (

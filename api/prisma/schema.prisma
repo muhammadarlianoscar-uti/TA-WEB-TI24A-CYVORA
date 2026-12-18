@@ -72,5 +72,6 @@ model Order {
   buyerPhone    String
   totalAmount   Int
   paymentStatus String      @default("PAID")
+  userId        String?
   
 }

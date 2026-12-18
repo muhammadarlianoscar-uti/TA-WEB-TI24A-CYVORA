@@ -12,10 +12,10 @@ datasource db {
   provider = "postgresql"
 }
 
-model tb_pengguna {
-  id    Int     @default(autoincrement()) @id
-  nama  String  @db.VarChar(100)
-  username  String @db.VarChar(50)
-  password String @db.VarChar(255)
+model User {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  name        String
+  password    String?
 }
 

@@ -1,5 +1,5 @@
-import React from 'react';
-import { LogOut, ShoppingBag, Ticket, User as UserIcon } from 'lucide-react';
+import React, { useState } from 'react';
+import { LogOut, Menu, ShoppingBag, Ticket, User as UserIcon, X } from 'lucide-react';
 import { UserProfile } from '../types/ventry';
 
 export type ActivePage = 'catalog' | 'detail' | 'auth' | 'tickets';
@@ -21,7 +21,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   user,
   onLogout,
 }) => {
+
+    const [mobileOpen, setMobileOpen] = useState(false);
+
   return (
+
     <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         
@@ -114,6 +118,32 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           )}
         </div>
+        
+        {/* Aksi kanan mobile — keranjang ringkas dan toggle hamburger */}
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={onOpenCart}
+            className="relative rounded-lg border border-slate-700 p-2 text-slate-200"
+            aria-label="Keranjang"
+          >
+            <ShoppingBag className="h-5 w-5" />
+            {cartCount > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-orange-500 px-1 text-[10px] font-bold text-slate-950">
+                {cartCount}
+              </span>
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="rounded-lg border border-slate-700 p-2 text-slate-200"
+            aria-label="Toggle Menu"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+
       </div>
     </header>
   );

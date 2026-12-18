@@ -100,5 +100,6 @@ model Ticket {
   orderId      String
   order        Order      @relation(fields: [orderId], references: [id])
   ticketTierId String
+  ticketTier   TicketTier @relation(fields: [ticketTierId], references: [id])
   
 }

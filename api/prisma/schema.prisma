@@ -88,5 +88,5 @@ model OrderItem {
   orderId      String
   order        Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
   ticketTierId String
-  
+  ticketTier   TicketTier @relation(fields: [ticketTierId], references: [id])
 }

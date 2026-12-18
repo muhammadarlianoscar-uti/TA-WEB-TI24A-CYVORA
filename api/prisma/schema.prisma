@@ -70,5 +70,7 @@ model Order {
   buyerName     String
   buyerEmail    String
   buyerPhone    String
+  totalAmount   Int
+  paymentStatus String      @default("PAID")
   
 }

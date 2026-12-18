@@ -42,5 +42,6 @@ model Event {
   city        String
   eventDate   DateTime
   posterUrl   String
+  isFeatured  Boolean       @default(false)
   
 }

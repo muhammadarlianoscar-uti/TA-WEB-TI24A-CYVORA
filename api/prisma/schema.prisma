@@ -56,5 +56,6 @@ model TicketTier {
   id         String      @id @default(cuid())
   name       String      // Contoh: Regular, VIP, VVIP
   price      Int
+  quota      Int
   
 }

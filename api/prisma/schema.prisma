@@ -44,5 +44,6 @@ model Event {
   posterUrl   String
   isFeatured  Boolean       @default(false)
   status      String        @default("PUBLISHED")
+  categoryId  String
   
 }

@@ -10,4 +10,17 @@ export default defineConfig({
       '@': path.resolve(__dirname, 'app'),
     },
   },
+  server: {
+    port: 5173,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3000',
+        changeOrigin: true,
+      },
+    },
+  },
+  build: {
+    outDir: 'dist-web',
+    emptyOutDir: true,
+  },
 });

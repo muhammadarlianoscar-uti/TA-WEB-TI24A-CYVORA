@@ -102,5 +102,6 @@ model Ticket {
   ticketTierId String
   ticketTier   TicketTier @relation(fields: [ticketTierId], references: [id])
   userId       String?
-  
+  user         User?      @relation(fields: [userId], references: [id])
+  createdAt    DateTime   @default(now())
 }

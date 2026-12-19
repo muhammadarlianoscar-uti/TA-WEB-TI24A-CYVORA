@@ -16,3 +16,16 @@ export function createSessionToken(payload: SessionPayload): string {
     .digest('base64url');
   return `${data}.${signature}`;
 }
+
+export function verifySessionToken(token: string): SessionPayload | null {
+  const [data, signature] = token.split('.');
+  if (!data || !signature) return null;
+
+  const expectedSig = crypto
+    .createHmac('sha256', SECRET)
+    .update(data)
+    .digest('base64url');
+
+  if (signature !== expectedSig) return null;
+  return JSON.parse(Buffer.from(data, 'base64url').toString('utf8'));
+}

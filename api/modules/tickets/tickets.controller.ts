@@ -1,5 +1,11 @@
-// api/modules/tickets/tickets.controller.ts
-import { Body, Controller, Get, Post, Query } from '@nestjs/common';
+
+import {
+  Body,
+  Controller,
+  Get,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { TicketsService } from './tickets.service';
 
 @Controller('tickets')

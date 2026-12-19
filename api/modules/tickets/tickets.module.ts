@@ -1,18 +1,12 @@
-// api/modules/tickets/tickets.controller.ts
-import { Body, Controller, Get, Post, Query } from '@nestjs/common';
+
+import { Module } from '@nestjs/common';
+import { TicketsController } from './tickets.controller';
 import { TicketsService } from './tickets.service';
+import { DatabaseModule } from '../../database/database.module';
 
-@Controller('tickets')
-export class TicketsController {
-  constructor(private ticketsService: TicketsService) {}
-
-  @Get()
-  getUserTickets(@Query('email') email: string) {
-    return this.ticketsService.getTicketsByEmail(email);
-  }
-
-  @Post('scan')
-  scanQrTicket(@Body('ticketCode') ticketCode: string) {
-    return this.ticketsService.scanTicket(ticketCode);
-  }
-}
+@Module({
+  imports: [DatabaseModule],
+  controllers: [TicketsController],
+  providers: [TicketsService],
+})
+export class TicketsModule {}

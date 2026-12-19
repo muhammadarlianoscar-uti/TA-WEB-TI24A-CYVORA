@@ -1,5 +1,5 @@
 
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from '../src/generated/prisma/client';
 import { seedDefaultUsers } from './users';
 
 const prisma = new PrismaClient();

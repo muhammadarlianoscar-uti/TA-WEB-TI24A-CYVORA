@@ -1,0 +1,19 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ventry Event & E-Ticketing API",
+    "version": "1.0.0",
+    "description": "Dokumentasi Lengkap REST API Backend Ventry"
+  },
+  "paths": {
+    "/api/health/dog": { "get": { "summary": "Cek status server & integrasi Dog API" } },
+    "/api/auth/register": { "post": { "summary": "Registrasi akun pengguna baru" } },
+    "/api/auth/login": { "post": { "summary": "Login dan dapatkan Bearer session token" } },
+    "/api/events": { "get": { "summary": "Ambil daftar acara dengan pencarian & filter kategori" } },
+    "/api/events/{id}": { "get": { "summary": "Detail acara beserta daftar TicketTier" } },
+    "/api/orders": { "post": { "summary": "Buat pesanan tiket dan terbitkan e-ticket" } },
+    "/api/tickets": { "get": { "summary": "Daftar e-ticket pengguna berdasarkan email" } },
+    "/api/tickets/scan": { "post": { "summary": "Validasi check-in QR code di gerbang" } },
+    "/api/admin/summary": { "get": { "summary": "Ringkasan statistik pendapatan & tiket (ADMIN)" } }
+  }
+}

@@ -13,5 +13,10 @@ export class EventsController {
     return this.eventsService.findAll(search, category);
   }
 
+  @Get('categories')
+  getCategories() {
+    return this.eventsService.getCategories();
+  }
+
   
 }

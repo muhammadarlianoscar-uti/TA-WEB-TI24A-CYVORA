@@ -1,3 +1,4 @@
+
 import { PrismaClient } from '@prisma/client';
 import { seedDefaultUsers } from './users';
 
@@ -32,5 +33,68 @@ async function main() {
   });
 
   await seedInitialEvents(festivalCat.id, indieCat.id);
+
   console.log('Seeding database selesai!');
 }
+
+async function seedInitialEvents(
+  festivalCatId: string,
+  indieCatId: string,
+) {
+  await prisma.event.upsert({
+    where: { slug: 'monolith-festival-2026' },
+    update: {},
+    create: {
+      title: 'Monolith Music Festival 2026',
+      slug: 'monolith-festival-2026',
+      description:
+        'Festival musik lintas genre terbesar tahun ini dengan tata panggung spektakuler.',
+      venue: 'Stadion Utama PKOR Way Halim',
+      city: 'Bandar Lampung',
+      eventDate: new Date('2026-12-28T18:00:00Z'),
+      posterUrl:
+        '/assets/images/poster_monolith_festival_1797145740902.jpg',
+      isFeatured: true,
+      categoryId: festivalCatId,
+      tiers: {
+        create: [
+          { name: 'Early Bird Festival', price: 250000, quota: 200 },
+          { name: 'VIP Lounge Pass', price: 650000, quota: 50 },
+        ],
+      },
+    },
+  });
+
+  await prisma.event.upsert({
+    where: { slug: 'midnight-indie-session' },
+    update: {},
+    create: {
+      title: 'Midnight Indie & Velvet Jazz Session',
+      slug: 'midnight-indie-session',
+      description:
+        'Malam akustik intim bersama musisi indie dan jazz pilihan.',
+      venue: 'Taman Budaya Lampung',
+      city: 'Bandar Lampung',
+      eventDate: new Date('2027-01-15T19:30:00Z'),
+      posterUrl:
+        '/assets/images/poster_midnight_indie_1797145739402.jpg',
+      isFeatured: false,
+      categoryId: indieCatId,
+      tiers: {
+        create: [
+          { name: 'Regular Seating', price: 150000, quota: 120 },
+          { name: 'Front Row VIP', price: 350000, quota: 30 },
+        ],
+      },
+    },
+  });
+}
+
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });

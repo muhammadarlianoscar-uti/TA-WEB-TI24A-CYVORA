@@ -11,5 +11,10 @@ export class AuthController {
     return this.authService.register(body.email, body.name, body.password);
   }
 
- 
+  @Post('login')
+  login(@Body() body: { email: string; password: string }) {
+    return this.authService.login(body.email, body.password);
+  }
+
+
 }

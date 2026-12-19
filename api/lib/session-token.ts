@@ -8,3 +8,11 @@ export interface SessionPayload {
   role: string;
 }
 
+export function createSessionToken(payload: SessionPayload): string {
+  const data = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  const signature = crypto
+    .createHmac('sha256', SECRET)
+    .update(data)
+    .digest('base64url');
+  return `${data}.${signature}`;
+}

@@ -16,5 +16,9 @@ export class AuthController {
     return this.authService.login(body.email, body.password);
   }
 
-
+  @Get('me')
+  @UseGuards(AuthGuard)
+  me(@Req() req: any) {
+    return this.authService.getProfile(req.user.userId);
+  }
 }

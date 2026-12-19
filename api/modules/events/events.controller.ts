@@ -18,5 +18,8 @@ export class EventsController {
     return this.eventsService.getCategories();
   }
 
-  
+  @Get(':id')
+  getEventDetail(@Param('id') id: string) {
+    return this.eventsService.findOne(id);
+  }
 }

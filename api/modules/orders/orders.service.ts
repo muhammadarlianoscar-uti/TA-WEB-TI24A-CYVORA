@@ -1,3 +1,4 @@
+
 import { Injectable, BadRequestException } from '@nestjs/common';
 import { DatabaseService } from '../../database/database.service';
 import * as crypto from 'crypto';
@@ -16,7 +17,13 @@ export class OrdersService {
   }) {
     return this.db.$transaction(async (tx) => {
       let totalAmount = 0;
-      const orderItemsData: { ticketTierId: string; quantity: number; unitPrice: number }[] = [];
+
+      const orderItemsData: {
+        ticketTierId: string;
+        quantity: number;
+        unitPrice: number;
+      }[] = [];
+
       const ticketsToCreate: {
         ticketCode: string;
         holderName: string;
@@ -25,12 +32,20 @@ export class OrdersService {
       }[] = [];
 
       for (const item of payload.items) {
-        const tier = await tx.ticketTier.findUnique({ where: { id: item.ticketTierId } });
-        if (!tier) throw new BadRequestException('Kategori tiket tidak valid.');
+        const tier = await tx.ticketTier.findUnique({
+          where: { id: item.ticketTierId },
+        });
+
+        if (!tier) {
+          throw new BadRequestException('Kategori tiket tidak valid.');
+        }
 
         const remaining = tier.quota - tier.sold;
+
         if (remaining < item.quantity) {
-          throw new BadRequestException(`Stok tiket ${tier.name} tersisa ${remaining}.`);
+          throw new BadRequestException(
+            `Stok tiket ${tier.name} tersisa ${remaining}.`,
+          );
         }
 
         await tx.ticketTier.update({
@@ -39,6 +54,7 @@ export class OrdersService {
         });
 
         totalAmount += tier.price * item.quantity;
+
         orderItemsData.push({
           ticketTierId: tier.id,
           quantity: item.quantity,
@@ -56,6 +72,7 @@ export class OrdersService {
       }
 
       const orderCode = `ORD-${Date.now()}`;
+
       return tx.order.create({
         data: {
           orderCode,
@@ -70,6 +87,23 @@ export class OrdersService {
         },
         include: { tickets: true, event: true },
       });
+    });
+  }
+
+  // Mengambil seluruh pesanan berdasarkan email pembeli
+  async getOrdersByEmail(email: string) {
+    return this.db.order.findMany({
+      where: { buyerEmail: email },
+      include: {
+        event: true,
+        items: {
+          include: {
+            ticketTier: true,
+          },
+        },
+        tickets: true,
+      },
+      orderBy: { createdAt: 'desc' },
     });
   }
 }

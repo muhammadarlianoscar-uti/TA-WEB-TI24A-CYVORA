@@ -1,12 +1,27 @@
 
+import 'dotenv/config';
+import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client';
 import { seedDefaultUsers } from './users';
 
-const prisma = new PrismaClient();
+// Konfigurasi koneksi PostgreSQL
+const connectionString = process.env.DATABASE_URL;
 
+if (!connectionString) {
+  throw new Error(
+    'DATABASE_URL belum dikonfigurasi di file .env',
+  );
+}
+
+// Inisialisasi Prisma Client dengan PostgreSQL Adapter
+const adapter = new PrismaPg({ connectionString });
+const prisma = new PrismaClient({ adapter });
+
+// Fungsi utama seeding database
 async function main() {
   console.log('Memulai proses seeding database Ventry...');
 
+  // Seeding pengaturan website
   await prisma.siteSetting.upsert({
     where: { id: 'default' },
     update: {},
@@ -14,33 +29,46 @@ async function main() {
       id: 'default',
       siteName: 'Ventry',
       heroTitle: 'Experience Live Music Like Never Before',
-      heroTagline: 'Platform pemesanan e-ticket konser dan festival terpercaya.',
+      heroTagline:
+        'Platform pemesanan e-ticket konser dan festival terpercaya.',
     },
   });
 
+  // Seeding akun pengguna default
   await seedDefaultUsers(prisma);
 
+  // Seeding kategori festival
   const festivalCat = await prisma.eventCategory.upsert({
     where: { slug: 'festival' },
     update: {},
-    create: { name: 'Festival', slug: 'festival' },
+    create: {
+      name: 'Festival',
+      slug: 'festival',
+    },
   });
 
+  // Seeding kategori indie
   const indieCat = await prisma.eventCategory.upsert({
     where: { slug: 'indie' },
     update: {},
-    create: { name: 'Indie & Jazz', slug: 'indie' },
+    create: {
+      name: 'Indie & Jazz',
+      slug: 'indie',
+    },
   });
 
+  // Seeding data acara dan jenis tiket
   await seedInitialEvents(festivalCat.id, indieCat.id);
 
   console.log('Seeding database selesai!');
 }
 
+// Fungsi untuk menambahkan data acara awal
 async function seedInitialEvents(
   festivalCatId: string,
   indieCatId: string,
 ) {
+  // Event 1: Monolith Music Festival
   await prisma.event.upsert({
     where: { slug: 'monolith-festival-2026' },
     update: {},
@@ -58,13 +86,22 @@ async function seedInitialEvents(
       categoryId: festivalCatId,
       tiers: {
         create: [
-          { name: 'Early Bird Festival', price: 250000, quota: 200 },
-          { name: 'VIP Lounge Pass', price: 650000, quota: 50 },
+          {
+            name: 'Early Bird Festival',
+            price: 250000,
+            quota: 200,
+          },
+          {
+            name: 'VIP Lounge Pass',
+            price: 650000,
+            quota: 50,
+          },
         ],
       },
     },
   });
 
+  // Event 2: Midnight Indie & Velvet Jazz
   await prisma.event.upsert({
     where: { slug: 'midnight-indie-session' },
     update: {},
@@ -82,18 +119,27 @@ async function seedInitialEvents(
       categoryId: indieCatId,
       tiers: {
         create: [
-          { name: 'Regular Seating', price: 150000, quota: 120 },
-          { name: 'Front Row VIP', price: 350000, quota: 30 },
+          {
+            name: 'Regular Seating',
+            price: 150000,
+            quota: 120,
+          },
+          {
+            name: 'Front Row VIP',
+            price: 350000,
+            quota: 30,
+          },
         ],
       },
     },
   });
 }
 
+// Menjalankan proses seeding dan menutup koneksi database
 main()
-  .catch((e) => {
-    console.error(e);
-    process.exit(1);
+  .catch((error) => {
+    console.error('Seeding database gagal:', error);
+    process.exitCode = 1;
   })
   .finally(async () => {
     await prisma.$disconnect();

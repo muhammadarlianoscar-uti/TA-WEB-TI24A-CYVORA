@@ -15,4 +15,26 @@ export class TicketsService {
       orderBy: { createdAt: 'desc' },
     });
   }
+
+  async scanTicket(ticketCode: string) {
+    const ticket = await this.db.ticket.findUnique({
+      where: { ticketCode },
+      include: { ticketTier: { include: { event: true } } },
+    });
+
+    if (!ticket) {
+      throw new NotFoundException('Kode QR tiket tidak terdaftar di sistem.');
+    }
+    if (ticket.status === 'USED') {
+      throw new BadRequestException(
+        `Tiket ${ticketCode} SUDAH DIGUNAKAN pada ${ticket.checkedInAt?.toISOString()}`,
+      );
+    }
+
+    return this.db.ticket.update({
+      where: { id: ticket.id },
+      data: { status: 'USED', checkedInAt: new Date() },
+      include: { ticketTier: { include: { event: true } } },
+    });
+  }
 }

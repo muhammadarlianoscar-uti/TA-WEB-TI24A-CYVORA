@@ -4,6 +4,14 @@ import { cn } from '../../lib/utils';
 export const Label = React.forwardRef<
   HTMLLabelElement,
   React.LabelHTMLAttributes<HTMLLabelElement>
->(({ ...props }, ref) => (
-  <label ref={ref} {...props} />
+>(({ className, ...props }, ref) => (
+  <label
+    ref={ref}
+    className={cn(
+      'text-xs font-semibold leading-none text-slate-300 peer-disabled:opacity-70',
+      className,
+    )}
+    {...props}
+  />
 ));
+Label.displayName = 'Label';

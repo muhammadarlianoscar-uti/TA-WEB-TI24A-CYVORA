@@ -1,11 +1,30 @@
-import { initializeApp, getApps, getApp } from 'firebase-admin/app';
-import { getAuth } from 'firebase-admin/auth';
-import firebaseConfig from '../../firebase-applet-config.json';
+import * as admin from 'firebase-admin';
 
-const adminApp = getApps().length
-  ? getApp()
-  : initializeApp({
-      projectId: firebaseConfig.projectId,
-    });
+if (!admin.apps.length) {
+  admin.initializeApp({
+    projectId: process.env.FIREBASE_PROJECT_ID || 'ventry-app-id',
+  });
+}
 
-export const adminAuth = getAuth(adminApp);
+export const firebaseAdmin = admin;
+
+export interface VerifiedFirebaseUser {
+  uid: string;
+  email: string;
+  name: string;
+}
+
+export async function verifyFirebaseIdToken(idToken: string): Promise<VerifiedFirebaseUser | null> {
+  if (!idToken) return null;
+  try {
+    const decoded = await firebaseAdmin.auth().verifyIdToken(idToken);
+    if (!decoded.email) return null;
+    return {
+      uid: decoded.uid,
+      email: decoded.email.toLowerCase(),
+      name: decoded.name || decoded.email.split('@')[0],
+    };
+  } catch {
+    return null;
+  }
+}

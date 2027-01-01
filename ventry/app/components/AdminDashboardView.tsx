@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { EventItem, UserProfile } from '../types/ventry';
+import { DashboardCharts } from './DashboardCharts';
 import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardHeader } from './ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
@@ -124,6 +125,8 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               </Card>
             ))}
           </div>
+
+          <DashboardCharts events={events} orders={orders} />
         </TabsContent>
         <TabsContent value="events" />
         <TabsContent value="orders" />

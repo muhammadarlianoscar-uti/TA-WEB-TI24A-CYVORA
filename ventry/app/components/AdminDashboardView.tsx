@@ -5,10 +5,14 @@ import {
   ShoppingCart,
   Settings,
   RefreshCw,
+  DollarSign,
+  Ticket,
+  TrendingUp,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { EventItem, UserProfile } from '../types/ventry';
 import { Button } from './ui/button';
+import { Card, CardContent, CardDescription, CardHeader } from './ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 
 interface AdminDashboardViewProps {
@@ -101,7 +105,26 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
           </TabsTrigger>
         </TabsList>
 
-        <TabsContent value="overview" />
+        <TabsContent value="overview" className="space-y-6">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { label: 'Total Pendapatan', value: `Rp ${summary.totalRevenue.toLocaleString('id-ID')}`, icon: DollarSign },
+              { label: 'Total Pesanan', value: summary.totalOrders, icon: ShoppingCart },
+              { label: 'Tiket Diterbitkan', value: summary.totalTickets, icon: Ticket },
+              { label: 'Acara Aktif', value: summary.totalEvents, icon: TrendingUp },
+            ].map(({ label, value, icon: Icon }) => (
+              <Card key={label}>
+                <CardHeader className="flex-row items-center justify-between space-y-0 pb-2">
+                  <CardDescription>{label}</CardDescription>
+                  <Icon className="h-4 w-4 text-orange-400" />
+                </CardHeader>
+                <CardContent>
+                  <p className="text-xl font-extrabold text-white">{value}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </TabsContent>
         <TabsContent value="events" />
         <TabsContent value="orders" />
         <TabsContent value="settings" />

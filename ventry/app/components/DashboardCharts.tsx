@@ -139,10 +139,7 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
         <CardContent className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={revenueByEvent}>
-              <CartesianGrid
-                strokeDasharray="3 3"
-                stroke="#1e293b"
-              />
+              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
 
               <XAxis
                 dataKey="name"
@@ -200,9 +197,7 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
                 {occupancyByCategory.map((_, index) => (
                   <Cell
                     key={index}
-                    fill={
-                      CHART_COLORS[index % CHART_COLORS.length]
-                    }
+                    fill={CHART_COLORS[index % CHART_COLORS.length]}
                   />
                 ))}
               </Pie>
@@ -219,39 +214,18 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
         </CardContent>
       </Card>
 
-      {/* Grafik Penjualan Harian */}
-      <Card>
+      {/* Grafik Tren Penjualan Harian */}
+      <Card className="lg:col-span-2">
         <CardHeader>
-          <CardTitle>Penjualan Harian</CardTitle>
+          <CardTitle>Tren Penjualan Harian</CardTitle>
           <CardDescription>
-            Perkembangan pendapatan berdasarkan tanggal pesanan.
+            Pergerakan nilai transaksi tiket berdasarkan tanggal order.
           </CardDescription>
         </CardHeader>
 
         <CardContent className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={dailySales}>
-              <defs>
-                <linearGradient
-                  id="salesGradient"
-                  x1="0"
-                  y1="0"
-                  x2="0"
-                  y2="1"
-                >
-                  <stop
-                    offset="5%"
-                    stopColor="#f97316"
-                    stopOpacity={0.4}
-                  />
-                  <stop
-                    offset="95%"
-                    stopColor="#f97316"
-                    stopOpacity={0}
-                  />
-                </linearGradient>
-              </defs>
-
               <CartesianGrid
                 strokeDasharray="3 3"
                 stroke="#1e293b"
@@ -270,7 +244,7 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
               <Tooltip
                 formatter={(val: number) => [
                   `Rp ${val.toLocaleString('id-ID')}`,
-                  'Pendapatan',
+                  'Transaksi',
                 ]}
                 contentStyle={{
                   background: '#020617',
@@ -283,8 +257,8 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
                 type="monotone"
                 dataKey="amount"
                 stroke="#f97316"
-                strokeWidth={2}
-                fill="url(#salesGradient)"
+                fill="#f97316"
+                fillOpacity={0.2}
               />
             </AreaChart>
           </ResponsiveContainer>

@@ -1,7 +1,8 @@
 import React, { useRef, useState } from 'react';
-import { QrCode, ShieldCheck } from 'lucide-react';
+import { QrCode, ShieldCheck, ScanLine, Loader2 } from 'lucide-react';
 import { UserProfile } from '../types/ventry';
 import { Badge } from './ui/badge';
+import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
@@ -67,6 +68,10 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
                   autoComplete="off"
                 />
               </div>
+              <Button type="submit" disabled={loading || !ticketCode.trim()} className="w-full">
+                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ScanLine className="h-4 w-4" />}
+                Validasi & Check-In
+              </Button>
             </form>
           </CardContent>
         </Card>

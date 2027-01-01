@@ -11,6 +11,7 @@ import {
   Plus,
   Search,
   Trash2,
+  Eye,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { EventItem, UserProfile } from '../types/ventry';
@@ -335,6 +336,52 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                 </div>
               </div>
             </CardHeader>
+            <CardContent className="p-0">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Kode Order</TableHead>
+                    <TableHead>Pembeli</TableHead>
+                    <TableHead>Acara</TableHead>
+                    <TableHead>Total</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead className="text-right">Detail</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {filteredOrders.map((o) => (
+                    <TableRow key={o.id}>
+                      <TableCell className="font-mono font-semibold text-white">{o.orderCode}</TableCell>
+                      <TableCell>
+                        <p className="font-medium text-white">{o.buyerName}</p>
+                        <p className="text-[11px] text-slate-400">{o.buyerEmail}</p>
+                      </TableCell>
+                      <TableCell>{o.event?.title || '-'}</TableCell>
+                      <TableCell className="font-semibold text-orange-400">
+                        Rp {Number(o.totalAmount).toLocaleString('id-ID')}
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant={o.paymentStatus === 'PAID' ? 'success' : 'warning'}>
+                          {o.paymentStatus}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <Button variant="ghost" size="icon" onClick={() => setSelectedOrder(o)}>
+                          <Eye className="h-4 w-4" />
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                  {!loading && filteredOrders.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={6} className="py-8 text-center text-slate-500">
+                        Belum ada pesanan yang sesuai filter.
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </CardContent>
           </Card>
         </TabsContent>
 

@@ -10,14 +10,16 @@ import {
   TrendingUp,
   Plus,
   Search,
+  Trash2,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { EventItem, UserProfile } from '../types/ventry';
 import { DashboardCharts } from './DashboardCharts';
+import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Input } from './ui/input';
-import { Table, TableHead, TableHeader, TableRow } from './ui/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 
 interface AdminDashboardViewProps {
@@ -51,6 +53,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   const [orders, setOrders] = useState<any[]>([]);
   const [eventSearch, setEventSearch] = useState('');
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<EventItem | null>(null);
 
   const filteredEvents = events.filter((ev) =>
     `${ev.title} ${ev.city} ${ev.venue}`.toLowerCase().includes(eventSearch.toLowerCase()),
@@ -172,6 +175,35 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                     <TableHead className="text-right">Aksi</TableHead>
                   </TableRow>
                 </TableHeader>
+                <TableBody>
+                  {filteredEvents.map((ev) => {
+                    const sold = ev.tiers.reduce((s, t) => s + t.sold, 0);
+                    const quota = ev.tiers.reduce((s, t) => s + t.quota, 0);
+                    return (
+                      <TableRow key={ev.id}>
+                        <TableCell>
+                          <p className="font-semibold text-white">{ev.title}</p>
+                          <p className="text-[11px] text-slate-400">{ev.venue}, {ev.city}</p>
+                        </TableCell>
+                        <TableCell><Badge>{ev.category.name}</Badge></TableCell>
+                        <TableCell>{new Date(ev.eventDate).toLocaleDateString('id-ID')}</TableCell>
+                        <TableCell className="font-mono">{sold} / {quota}</TableCell>
+                        <TableCell className="text-right">
+                          <Button variant="ghost" size="icon" onClick={() => setDeleteTarget(ev)}>
+                            <Trash2 className="h-4 w-4 text-red-400" />
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                  {!loading && filteredEvents.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={5} className="py-8 text-center text-slate-500">
+                        Tidak ada acara ditemukan untuk kata kunci tersebut.
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
               </Table>
             </CardContent>
           </Card>

@@ -309,7 +309,35 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
           </Card>
         </TabsContent>
 
-        <TabsContent value="orders" />
+        <TabsContent value="orders">
+          <Card>
+            <CardHeader className="flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <CardTitle>Daftar Pesanan ({filteredOrders.length})</CardTitle>
+                <CardDescription>Riwayat transaksi tiket seluruh pembeli.</CardDescription>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Input
+                  value={orderSearch}
+                  onChange={(e) => setOrderSearch(e.target.value)}
+                  placeholder="Cari kode order / email..."
+                  className="w-full sm:w-56"
+                />
+                <div className="w-40">
+                  <Select
+                    value={orderStatusFilter}
+                    onChange={(e) => setOrderStatusFilter(e.target.value)}
+                  >
+                    <option value="ALL">Semua Status</option>
+                    <option value="PAID">PAID</option>
+                    <option value="PENDING">PENDING</option>
+                  </Select>
+                </div>
+              </div>
+            </CardHeader>
+          </Card>
+        </TabsContent>
+
         <TabsContent value="settings" />
       </Tabs>
 
@@ -432,4 +460,16 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
       <Dialog
         open={Boolean(deleteTarget)}
         onOpenChange={(open) => !open && setDeleteTarget(null)}
-        title="Konfirmasi H
+        title="Konfirmasi Hapus Acara"
+        description={`Apakah Anda yakin ingin menghapus "${deleteTarget?.title}"? Seluruh TicketTier terkait akan ikut terhapus.`}
+      >
+        <div className="flex justify-end gap-2">
+          <Button variant="outline" onClick={() => setDeleteTarget(null)}>Batal</Button>
+          <Button variant="destructive" disabled={deleting} onClick={handleConfirmDelete}>
+            {deleting ? 'Menghapus...' : 'Ya, Hapus Acara'}
+          </Button>
+        </div>
+      </Dialog>
+    </section>
+  );
+};

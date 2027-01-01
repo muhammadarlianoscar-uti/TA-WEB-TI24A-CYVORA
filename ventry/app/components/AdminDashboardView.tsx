@@ -59,6 +59,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [submittingEvent, setSubmittingEvent] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<EventItem | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const [eventForm, setEventForm] = useState({
     title: '',
     description: '',
@@ -152,6 +153,26 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
       toast.error(error instanceof Error ? error.message : 'Terjadi kesalahan.');
     } finally {
       setSubmittingEvent(false);
+    }
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget) return;
+    try {
+      setDeleting(true);
+      const res = await fetch(`/api/admin/events/${deleteTarget.id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!res.ok) throw new Error('Gagal menghapus acara.');
+      toast.success(`Acara "${deleteTarget.title}" dihapus.`);
+      setDeleteTarget(null);
+      await loadDashboardData();
+      onEventsMutated?.();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Gagal menghapus.');
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -394,6 +415,20 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
             {submittingEvent ? 'Menyimpan...' : 'Publikasikan Acara'}
           </Button>
         </form>
+      </Dialog>
+
+      <Dialog
+        open={Boolean(deleteTarget)}
+        onOpenChange={(open) => !open && setDeleteTarget(null)}
+        title="Konfirmasi Hapus Acara"
+        description={`Apakah Anda yakin ingin menghapus "${deleteTarget?.title}"? Seluruh TicketTier terkait akan ikut terhapus.`}
+      >
+        <div className="flex justify-end gap-2">
+          <Button variant="outline" onClick={() => setDeleteTarget(null)}>Batal</Button>
+          <Button variant="destructive" disabled={deleting} onClick={handleConfirmDelete}>
+            {deleting ? 'Menghapus...' : 'Ya, Hapus Acara'}
+          </Button>
+        </div>
       </Dialog>
     </section>
   );

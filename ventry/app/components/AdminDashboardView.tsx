@@ -390,7 +390,42 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
           </Card>
         </TabsContent>
 
-        <TabsContent value="settings" />
+        <TabsContent value="settings">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <Card>
+              <CardHeader>
+                <CardTitle>Pengaturan Situs (SiteSetting)</CardTitle>
+                <CardDescription>Pratinjau konfigurasi teks hero utama (siap dihubungkan ke endpoint backend).</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="space-y-1">
+                  <Label>Nama Situs</Label>
+                  <Input
+                    value={siteForm.siteName}
+                    onChange={(e) => setSiteForm({ ...siteForm, siteName: e.target.value })}
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label>Judul Hero</Label>
+                  <Input
+                    value={siteForm.heroTitle}
+                    onChange={(e) => setSiteForm({ ...siteForm, heroTitle: e.target.value })}
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label>Tagline Hero</Label>
+                  <Textarea
+                    value={siteForm.heroTagline}
+                    onChange={(e) => setSiteForm({ ...siteForm, heroTagline: e.target.value })}
+                  />
+                </div>
+                <Button onClick={() => toast.success('Draft SiteSetting disimpan di sesi lokal.')}>
+                  Simpan Draft Konfigurasi
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </TabsContent>
       </Tabs>
 
       <Dialog

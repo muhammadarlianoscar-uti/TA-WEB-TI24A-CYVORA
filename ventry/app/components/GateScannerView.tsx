@@ -22,5 +22,8 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
   const [logs, setLogs] = useState<ScanResult[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  return <section />;
+  return (
+    <section className="space-y-6 animate-fade-in">
+    </section>
+  );
 };

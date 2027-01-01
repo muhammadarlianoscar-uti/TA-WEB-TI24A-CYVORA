@@ -3,7 +3,7 @@ import { OrdersService } from './orders.service.js';
 import { CreateOrderDto } from './dto/create-order.dto.js';
 import { AuthGuard, OptionalAuthGuard } from '../../auth/auth.guards.js';
 import { CurrentUser } from '../../auth/current-user.decorator.js';
-import { SessionPayload } from '../../lib/session-token.js';
+import type { SessionPayload } from '../../lib/session-token.js';
 
 @Controller('orders')
 export class OrdersController {

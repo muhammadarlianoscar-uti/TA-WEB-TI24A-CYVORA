@@ -1,5 +1,5 @@
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
-import { SessionPayload } from '../lib/session-token.js';
+import type { SessionPayload } from '../lib/session-token.js';
 
 export const CurrentUser = createParamDecorator(
   (_data: unknown, ctx: ExecutionContext): SessionPayload | null => {

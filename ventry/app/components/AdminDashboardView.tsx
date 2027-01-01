@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
-import { LayoutDashboard, CalendarDays, ShoppingCart, RefreshCw } from 'lucide-react';
+import {
+  LayoutDashboard,
+  CalendarDays,
+  ShoppingCart,
+  Settings,
+  RefreshCw,
+} from 'lucide-react';
 import { EventItem, UserProfile } from '../types/ventry';
 import { Button } from './ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
@@ -60,11 +66,15 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
           <TabsTrigger value="orders">
             <ShoppingCart className="h-3.5 w-3.5" /> Pesanan
           </TabsTrigger>
+          <TabsTrigger value="settings">
+            <Settings className="h-3.5 w-3.5" /> Pengguna & Situs
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" />
         <TabsContent value="events" />
         <TabsContent value="orders" />
+        <TabsContent value="settings" />
       </Tabs>
     </section>
   );

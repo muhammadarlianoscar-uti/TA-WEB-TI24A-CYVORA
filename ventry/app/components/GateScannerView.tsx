@@ -2,7 +2,8 @@ import React, { useRef, useState } from 'react';
 import { QrCode, ShieldCheck } from 'lucide-react';
 import { UserProfile } from '../types/ventry';
 import { Badge } from './ui/badge';
-import { Card, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Label } from './ui/label';
 
 interface ScanResult {
   status: 'VALID' | 'USED' | 'ERROR';
@@ -51,6 +52,13 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
               Arahkan alat scanner QR USB atau ketik manual kode unik tiket (contoh: VTR-A1B2C3D4).
             </CardDescription>
           </CardHeader>
+          <CardContent className="space-y-4">
+            <form onSubmit={(e) => e.preventDefault()} className="space-y-3">
+              <div className="space-y-1.5">
+                <Label htmlFor="ticket-code-input">Kode E-Ticket</Label>
+              </div>
+            </form>
+          </CardContent>
         </Card>
       </div>
     </section>

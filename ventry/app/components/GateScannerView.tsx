@@ -31,6 +31,9 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
             <QrCode className="h-6 w-6 text-orange-400" />
             Gate Scanner E-Ticket
           </h1>
+          <p className="mt-1 text-sm text-slate-400">
+            Validasi satu kali kode tiket pengunjung di pintu masuk acara.
+          </p>
         </div>
       </div>
     </section>

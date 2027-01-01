@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { RefreshCw } from 'lucide-react';
+import { LayoutDashboard, RefreshCw } from 'lucide-react';
 import { EventItem, UserProfile } from '../types/ventry';
 import { Button } from './ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 
 interface AdminDashboardViewProps {
   token: string | null;
@@ -47,6 +48,16 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
           Muat Ulang Data
         </Button>
       </div>
+
+      <Tabs value={activeTab} onValueChange={setActiveTab}>
+        <TabsList>
+          <TabsTrigger value="overview">
+            <LayoutDashboard className="h-3.5 w-3.5" /> Ringkasan
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="overview" />
+      </Tabs>
     </section>
   );
 };

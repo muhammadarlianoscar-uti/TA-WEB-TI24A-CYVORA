@@ -34,6 +34,9 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   return (
     <section className="space-y-6 animate-fade-in">
       <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-extrabold text-white">Admin Dashboard</h1>
+        </div>
       </div>
     </section>
   );

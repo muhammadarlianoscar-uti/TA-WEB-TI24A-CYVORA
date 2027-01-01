@@ -64,6 +64,11 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   const [orderSearch, setOrderSearch] = useState('');
   const [orderStatusFilter, setOrderStatusFilter] = useState('ALL');
   const [selectedOrder, setSelectedOrder] = useState<any | null>(null);
+  const [siteForm, setSiteForm] = useState({
+    siteName: 'Ventry',
+    heroTitle: 'Experience Live Music Like Never Before',
+    heroTagline: 'Platform pemesanan e-ticket konser dan festival terpercaya.',
+  });
   const [eventForm, setEventForm] = useState({
     title: '',
     description: '',
@@ -516,6 +521,39 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
             {deleting ? 'Menghapus...' : 'Ya, Hapus Acara'}
           </Button>
         </div>
+      </Dialog>
+
+      <Dialog
+        open={Boolean(selectedOrder)}
+        onOpenChange={(open) => !open && setSelectedOrder(null)}
+        title={`Detail Order ${selectedOrder?.orderCode || ''}`}
+        description={selectedOrder ? `${selectedOrder.buyerName} · ${selectedOrder.buyerEmail}` : ''}
+      >
+        {selectedOrder && (
+          <div className="space-y-3 text-xs">
+            <div className="rounded-xl border border-slate-800 bg-slate-900 p-3 space-y-1">
+              <p><span className="text-slate-400">Telepon:</span> {selectedOrder.buyerPhone}</p>
+              <p><span className="text-slate-400">Acara:</span> {selectedOrder.event?.title}</p>
+              <p><span className="text-slate-400">Tanggal:</span> {new Date(selectedOrder.createdAt).toLocaleString('id-ID')}</p>
+            </div>
+            <div className="space-y-1.5">
+              {(selectedOrder.items || []).map((item: any) => (
+                <div key={item.id} className="flex justify-between rounded-lg bg-slate-900 px-3 py-2">
+                  <span>{item.ticketTier?.name} × {item.quantity}</span>
+                  <span className="font-semibold text-white">
+                    Rp {(item.unitPrice * item.quantity).toLocaleString('id-ID')}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div className="flex justify-between border-t border-slate-800 pt-2 text-sm font-bold text-white">
+              <span>Total</span>
+              <span className="text-orange-400">
+                Rp {Number(selectedOrder.totalAmount).toLocaleString('id-ID')}
+              </span>
+            </div>
+          </div>
+        )}
       </Dialog>
     </section>
   );

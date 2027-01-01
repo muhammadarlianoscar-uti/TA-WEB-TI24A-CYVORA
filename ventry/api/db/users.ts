@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client';
+import type { PrismaClient } from '../src/generated/prisma/client.js';
 import { hashPassword } from '../lib/password.js';
 
 export async function seedDefaultUsers(prisma: PrismaClient) {
@@ -10,9 +10,14 @@ export async function seedDefaultUsers(prisma: PrismaClient) {
 
   for (const acc of accounts) {
     const hashedPassword = hashPassword('password123');
+
     await prisma.user.upsert({
       where: { email: acc.email },
-      update: { name: acc.name, role: acc.role, password: hashedPassword },
+      update: {
+        name: acc.name,
+        role: acc.role,
+        password: hashedPassword,
+      },
       create: {
         email: acc.email,
         name: acc.name,

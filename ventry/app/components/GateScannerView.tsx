@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { UserProfile } from '../types/ventry';
 
 interface ScanResult {
@@ -16,5 +16,11 @@ interface GateScannerViewProps {
 }
 
 export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
+  const [ticketCode, setTicketCode] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [lastResult, setLastResult] = useState<ScanResult | null>(null);
+  const [logs, setLogs] = useState<ScanResult[]>([]);
+  const inputRef = useRef<HTMLInputElement>(null);
+
   return <section />;
 };

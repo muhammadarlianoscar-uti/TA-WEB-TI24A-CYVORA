@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { QrCode, ShieldCheck, ScanLine, Loader2 } from 'lucide-react';
 import { UserProfile } from '../types/ventry';
 import { Badge } from './ui/badge';
@@ -27,6 +27,10 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
   const [lastResult, setLastResult] = useState<ScanResult | null>(null);
   const [logs, setLogs] = useState<ScanResult[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
 
   return (
     <section className="space-y-6 animate-fade-in">

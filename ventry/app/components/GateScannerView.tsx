@@ -99,6 +99,9 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
     }
   };
 
+  const validCount = logs.filter((l) => l.status === 'VALID').length;
+  const rejectedCount = logs.length - validCount;
+
   return (
     <section className="space-y-6 animate-fade-in">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -195,6 +198,21 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
               </CardContent>
             </Card>
           )}
+
+          <div className="grid grid-cols-2 gap-3">
+            <Card>
+              <CardContent className="py-4 text-center">
+                <p className="text-[11px] text-slate-400">Masuk Valid</p>
+                <p className="text-2xl font-extrabold text-emerald-400">{validCount}</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="py-4 text-center">
+                <p className="text-[11px] text-slate-400">Ditolak / Ganda</p>
+                <p className="text-2xl font-extrabold text-red-400">{rejectedCount}</p>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
     </section>

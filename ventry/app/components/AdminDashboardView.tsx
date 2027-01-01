@@ -13,7 +13,7 @@ import { toast } from 'sonner';
 import { EventItem, UserProfile } from '../types/ventry';
 import { DashboardCharts } from './DashboardCharts';
 import { Button } from './ui/button';
-import { Card, CardContent, CardDescription, CardHeader } from './ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 
 interface AdminDashboardViewProps {
@@ -133,7 +133,18 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
 
           <DashboardCharts events={events} orders={orders} />
         </TabsContent>
-        <TabsContent value="events" />
+
+        <TabsContent value="events">
+          <Card>
+            <CardHeader className="flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <CardTitle>Daftar Acara ({filteredEvents.length})</CardTitle>
+                <CardDescription>Kelola jadwal konser dan pantau ketersediaan kuota tier.</CardDescription>
+              </div>
+            </CardHeader>
+          </Card>
+        </TabsContent>
+
         <TabsContent value="orders" />
         <TabsContent value="settings" />
       </Tabs>

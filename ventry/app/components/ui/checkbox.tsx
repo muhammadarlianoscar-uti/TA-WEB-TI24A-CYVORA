@@ -30,6 +30,6 @@ export const Checkbox: React.FC<CheckboxProps> = ({
       className,
     )}
   >
-    {checked && <Check className="h-3 w-3 stroke-[3]" />}
+    <Check className="h-3 w-3 stroke-3" /> 
   </button>
 );

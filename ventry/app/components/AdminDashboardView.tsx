@@ -60,6 +60,9 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   const [submittingEvent, setSubmittingEvent] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<EventItem | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [orderSearch, setOrderSearch] = useState('');
+  const [orderStatusFilter, setOrderStatusFilter] = useState('ALL');
+  const [selectedOrder, setSelectedOrder] = useState<any | null>(null);
   const [eventForm, setEventForm] = useState({
     title: '',
     description: '',
@@ -73,6 +76,15 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   const filteredEvents = events.filter((ev) =>
     `${ev.title} ${ev.city} ${ev.venue}`.toLowerCase().includes(eventSearch.toLowerCase()),
   );
+
+  const filteredOrders = orders.filter((o) => {
+    const matchStatus =
+      orderStatusFilter === 'ALL' || o.paymentStatus === orderStatusFilter;
+    const matchText = `${o.orderCode} ${o.buyerName} ${o.buyerEmail}`
+      .toLowerCase()
+      .includes(orderSearch.toLowerCase());
+    return matchStatus && matchText;
+  });
 
   const loadDashboardData = useCallback(async () => {
     if (!token) return;
@@ -420,16 +432,4 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
       <Dialog
         open={Boolean(deleteTarget)}
         onOpenChange={(open) => !open && setDeleteTarget(null)}
-        title="Konfirmasi Hapus Acara"
-        description={`Apakah Anda yakin ingin menghapus "${deleteTarget?.title}"? Seluruh TicketTier terkait akan ikut terhapus.`}
-      >
-        <div className="flex justify-end gap-2">
-          <Button variant="outline" onClick={() => setDeleteTarget(null)}>Batal</Button>
-          <Button variant="destructive" disabled={deleting} onClick={handleConfirmDelete}>
-            {deleting ? 'Menghapus...' : 'Ya, Hapus Acara'}
-          </Button>
-        </div>
-      </Dialog>
-    </section>
-  );
-};
+        title="Konfirmasi H

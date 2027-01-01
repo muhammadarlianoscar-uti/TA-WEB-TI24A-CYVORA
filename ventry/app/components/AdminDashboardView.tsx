@@ -31,5 +31,10 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   const [categories, setCategories] = useState<{ id: string; name: string; slug: string }[]>([]);
   const [orders, setOrders] = useState<any[]>([]);
 
-  return <section />;
+  return (
+    <section className="space-y-6 animate-fade-in">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+      </div>
+    </section>
+  );
 };

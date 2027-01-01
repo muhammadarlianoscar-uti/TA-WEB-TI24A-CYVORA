@@ -146,6 +146,9 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
             </div>
           </CardContent>
         </Card>
+
+        <div className="space-y-5 lg:col-span-6" id="scanner-results">
+        </div>
       </div>
     </section>
   );

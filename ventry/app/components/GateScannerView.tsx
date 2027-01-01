@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { QrCode } from 'lucide-react';
 import { UserProfile } from '../types/ventry';
 
 interface ScanResult {
@@ -26,7 +27,10 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
     <section className="space-y-6 animate-fade-in">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1>Gate Scanner E-Ticket</h1>
+          <h1 className="flex items-center gap-2 text-2xl font-extrabold text-white">
+            <QrCode className="h-6 w-6 text-orange-400" />
+            Gate Scanner E-Ticket
+          </h1>
         </div>
       </div>
     </section>

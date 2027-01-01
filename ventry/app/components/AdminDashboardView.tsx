@@ -286,6 +286,60 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               onChange={(e) => setEventForm({ ...eventForm, description: e.target.value })}
             />
           </div>
+          <div className="space-y-2 border-t border-slate-800 pt-3">
+            <div className="flex items-center justify-between">
+              <Label>Kategori Tiket (TicketTier)</Label>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() =>
+                  setEventForm({
+                    ...eventForm,
+                    tiers: [...eventForm.tiers, { name: '', price: 0, quota: 10 }],
+                  })
+                }
+              >
+                <Plus className="h-3.5 w-3.5" /> Baris Tier
+              </Button>
+            </div>
+            {eventForm.tiers.map((tier, idx) => (
+              <div key={idx} className="grid grid-cols-3 gap-2">
+                <Input
+                  placeholder="Nama Tier"
+                  value={tier.name}
+                  onChange={(e) => {
+                    const next = [...eventForm.tiers];
+                    next[idx].name = e.target.value;
+                    setEventForm({ ...eventForm, tiers: next });
+                  }}
+                />
+                <Input
+                  type="number"
+                  placeholder="Harga"
+                  value={tier.price}
+                  onChange={(e) => {
+                    const next = [...eventForm.tiers];
+                    next[idx].price = Number(e.target.value);
+                    setEventForm({ ...eventForm, tiers: next });
+                  }}
+                />
+                <Input
+                  type="number"
+                  placeholder="Kuota"
+                  value={tier.quota}
+                  onChange={(e) => {
+                    const next = [...eventForm.tiers];
+                    next[idx].quota = Number(e.target.value);
+                    setEventForm({ ...eventForm, tiers: next });
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+          <Button type="submit" disabled={submittingEvent} className="w-full">
+            {submittingEvent ? 'Menyimpan...' : 'Publikasikan Acara'}
+          </Button>
         </form>
       </Dialog>
     </section>

@@ -1,7 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { QrCode, ShieldCheck, ScanLine, Loader2 } from 'lucide-react';
+import {
+  QrCode,
+  ShieldCheck,
+  ScanLine,
+  Loader2,
+  CheckCircle2,
+  AlertTriangle,
+  XCircle,
+} from 'lucide-react';
 import { toast } from 'sonner';
 import { UserProfile } from '../types/ventry';
+import { Alert } from './ui/alert';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
@@ -148,6 +157,44 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
         </Card>
 
         <div className="space-y-5 lg:col-span-6" id="scanner-results">
+          {lastResult ? (
+            <Alert
+              variant={
+                lastResult.status === 'VALID'
+                  ? 'success'
+                  : lastResult.status === 'USED'
+                    ? 'warning'
+                    : 'destructive'
+              }
+              className="p-5"
+            >
+              {lastResult.status === 'VALID' ? (
+                <CheckCircle2 className="h-6 w-6 shrink-0 text-emerald-400" />
+              ) : lastResult.status === 'USED' ? (
+                <AlertTriangle className="h-6 w-6 shrink-0 text-amber-400" />
+              ) : (
+                <XCircle className="h-6 w-6 shrink-0 text-red-400" />
+              )}
+              <div className="space-y-1">
+                <p className="text-sm font-bold">{lastResult.message}</p>
+                <p className="font-mono text-xs opacity-90">{lastResult.ticketCode}</p>
+                {lastResult.holderName && (
+                  <p className="text-xs">
+                    Pemegang: <strong>{lastResult.holderName}</strong> · {lastResult.tierName}
+                  </p>
+                )}
+                {lastResult.eventTitle && (
+                  <p className="text-[11px] opacity-80">{lastResult.eventTitle}</p>
+                )}
+              </div>
+            </Alert>
+          ) : (
+            <Card>
+              <CardContent className="py-10 text-center text-xs text-slate-500">
+                Menunggu pemindaian kode QR tiket pertama...
+              </CardContent>
+            </Card>
+          )}
         </div>
       </div>
     </section>

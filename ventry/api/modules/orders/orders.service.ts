@@ -17,6 +17,7 @@ const MAX_TICKETS_PER_ORDER = 10;
 export class OrdersService {
   constructor(private db: DatabaseService) {}
 
+  // CREATE ORDER
   async createOrder(payload: {
     eventId: string;
     buyerName: string;
@@ -136,6 +137,7 @@ export class OrdersService {
     });
   }
 
+  // GET ORDERS BY EMAIL
   async getOrdersByEmail(email: string) {
     return this.db.order.findMany({
       where: { buyerEmail: normalizeEmail(email) },
@@ -148,7 +150,7 @@ export class OrdersService {
     });
   }
 
-  // Mengambil seluruh pesanan milik pengguna yang sedang login.
+  // GET MY ORDERS
   async getMyOrders(userId: string, email: string) {
     return this.db.order.findMany({
       where: {
@@ -163,7 +165,7 @@ export class OrdersService {
     });
   }
 
-  // Mengambil detail pesanan berdasarkan kode pesanan.
+  // GET ORDER BY CODE
   async getOrderByCode(
     orderCode: string,
     requester: { userId: string; email: string; role: string },
@@ -192,5 +194,82 @@ export class OrdersService {
     }
 
     return order;
+  }
+
+  // CANCEL ORDER
+  async cancelOrder(
+    orderId: string,
+    requester: { userId: string; email: string; role: string },
+  ) {
+    return this.db.$transaction(async (tx) => {
+      const order = await tx.order.findUnique({
+        where: { id: orderId },
+        include: {
+          items: true,
+          tickets: true,
+        },
+      });
+
+      if (!order) {
+        throw new NotFoundException('Pesanan tidak ditemukan.');
+      }
+
+      const isOwner =
+        order.userId === requester.userId ||
+        order.buyerEmail === normalizeEmail(requester.email);
+
+      if (!isOwner && requester.role !== 'ADMIN') {
+        throw new ForbiddenException(
+          'Anda tidak berhak membatalkan pesanan ini.',
+        );
+      }
+
+      if (order.paymentStatus === 'CANCELLED') {
+        throw new BadRequestException(
+          'Pesanan sudah dibatalkan sebelumnya.',
+        );
+      }
+
+      if (order.tickets.some((t) => t.status === 'USED')) {
+        throw new BadRequestException(
+          'Pesanan tidak dapat dibatalkan karena tiket sudah digunakan.',
+        );
+      }
+
+      // Mengembalikan stok tiket.
+      for (const item of order.items) {
+        const tier = await tx.ticketTier.findUnique({
+          where: { id: item.ticketTierId },
+        });
+
+        if (tier) {
+          await tx.ticketTier.update({
+            where: { id: tier.id },
+            data: {
+              sold: Math.max(0, tier.sold - item.quantity),
+            },
+          });
+        }
+      }
+
+      // Membatalkan seluruh tiket dalam pesanan.
+      await tx.ticket.updateMany({
+        where: { orderId: order.id },
+        data: { status: 'CANCELLED' },
+      });
+
+      // Memperbarui status pesanan.
+      return tx.order.update({
+        where: { id: order.id },
+        data: {
+          paymentStatus: 'CANCELLED',
+        },
+        include: {
+          event: true,
+          items: true,
+          tickets: true,
+        },
+      });
+    });
   }
 }

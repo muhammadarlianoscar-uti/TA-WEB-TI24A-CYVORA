@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { RefreshCw } from 'lucide-react';
 import { EventItem, UserProfile } from '../types/ventry';
+import { Button } from './ui/button';
 
 interface AdminDashboardViewProps {
   token: string | null;
@@ -40,6 +42,10 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
             Kelola acara, kategori tiket, transaksi pesanan, dan pantau analitik penjualan.
           </p>
         </div>
+        <Button variant="outline" size="sm" disabled={loading}>
+          <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+          Muat Ulang Data
+        </Button>
       </div>
     </section>
   );

@@ -57,12 +57,14 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
   events,
   orders,
 }) => {
-  // Menghitung pendapatan berdasarkan acara
+
+  // Pendapatan berdasarkan acara
   const revenueByEvent = useMemo(() => {
     const map = new Map<string, number>();
 
     orders.forEach((o) => {
       const name = o.event?.title || 'Lainnya';
+
       map.set(name, (map.get(name) || 0) + o.totalAmount);
     });
 
@@ -72,7 +74,7 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
     }));
   }, [orders]);
 
-  // Menghitung tiket terjual berdasarkan kategori
+  // Tiket terjual berdasarkan kategori
   const occupancyByCategory = useMemo(() => {
     const map = new Map<string, number>();
 
@@ -94,7 +96,7 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
     }));
   }, [events]);
 
-  // Menghitung penjualan berdasarkan tanggal
+  // Penjualan berdasarkan tanggal
   const dailySales = useMemo(() => {
     const map = new Map<string, number>();
 
@@ -124,12 +126,13 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
       className="grid grid-cols-1 gap-5 lg:grid-cols-2"
       id="charts-grid"
     >
+
       {/* Grafik Pendapatan per Acara */}
       <Card>
         <CardHeader>
           <CardTitle>Pendapatan per Acara</CardTitle>
           <CardDescription>
-            Total nilai pesanan berdasarkan judul acara.
+            Total nilai pesanan yang masuk berdasarkan judul acara.
           </CardDescription>
         </CardHeader>
 
@@ -178,7 +181,7 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
         <CardHeader>
           <CardTitle>Tiket Terjual per Kategori</CardTitle>
           <CardDescription>
-            Perbandingan jumlah tiket terjual berdasarkan kategori acara.
+            Perbandingan jumlah tiket terjual antar kategori konser.
           </CardDescription>
         </CardHeader>
 
@@ -191,22 +194,20 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
                 nameKey="name"
                 cx="50%"
                 cy="50%"
-                outerRadius={85}
-                paddingAngle={4}
+                outerRadius={82}
+                label
               >
-                {occupancyByCategory.map((entry, index) => (
+                {occupancyByCategory.map((_, index) => (
                   <Cell
-                    key={`cell-${entry.name}`}
-                    fill={CHART_COLORS[index % CHART_COLORS.length]}
+                    key={index}
+                    fill={
+                      CHART_COLORS[index % CHART_COLORS.length]
+                    }
                   />
                 ))}
               </Pie>
 
               <Tooltip
-                formatter={(val: number) => [
-                  `${val.toLocaleString('id-ID')} tiket`,
-                  'Terjual',
-                ]}
                 contentStyle={{
                   background: '#020617',
                   border: '1px solid #334155',
@@ -289,6 +290,7 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
           </ResponsiveContainer>
         </CardContent>
       </Card>
+
     </div>
   );
 };

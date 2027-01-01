@@ -424,6 +424,32 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                 </Button>
               </CardContent>
             </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Informasi Hak Akses Tim</CardTitle>
+                <CardDescription>Peran bawaan dari seed database Ventry.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-2 text-xs">
+                <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950 p-3">
+                  <div>
+                    <p className="font-semibold text-white">admin@ventry.id</p>
+                    <p className="text-slate-400">Akses penuh Dashboard & Gate Scanner</p>
+                  </div>
+                  <Badge>ADMIN</Badge>
+                </div>
+                <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950 p-3">
+                  <div>
+                    <p className="font-semibold text-white">staff@ventry.id</p>
+                    <p className="text-slate-400">Akses operasional Gate Scanner</p>
+                  </div>
+                  <Badge variant="success">STAFF</Badge>
+                </div>
+                <p className="pt-1 text-[11px] text-slate-500">
+                  Akun aktif saat ini: {user?.email || '-'} ({user?.role || '-'})
+                </p>
+              </CardContent>
+            </Card>
           </div>
         </TabsContent>
       </Tabs>

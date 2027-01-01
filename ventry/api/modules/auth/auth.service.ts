@@ -3,6 +3,7 @@ import {
   UnauthorizedException,
   ConflictException,
   NotFoundException,
+  BadRequestException,
 } from '@nestjs/common';
 import { DatabaseService } from '../../database/database.service.js';
 import { createSessionToken } from '../../lib/session-token.js';
@@ -37,6 +38,7 @@ export class AuthService {
     };
   }
 
+  // REGISTER
   async register(email: string, name: string, password: string) {
     const cleanEmail = normalizeEmail(email);
 
@@ -66,6 +68,7 @@ export class AuthService {
     return this.buildAuthResponse(user);
   }
 
+  // LOGIN EMAIL & PASSWORD
   async login(email: string, password: string) {
     const cleanEmail = normalizeEmail(email);
 
@@ -80,6 +83,7 @@ export class AuthService {
     return this.buildAuthResponse(user);
   }
 
+  // LOGIN FIREBASE
   async loginWithFirebase(idToken: string) {
     const fbUser = await verifyFirebaseIdToken(idToken);
 
@@ -111,6 +115,7 @@ export class AuthService {
     return this.buildAuthResponse(user);
   }
 
+  // GET PROFILE
   async getProfile(userId: string) {
     const user = await this.db.user.findUnique({
       where: { id: userId },
@@ -128,5 +133,56 @@ export class AuthService {
     }
 
     return user;
+  }
+
+  // UPDATE PROFILE
+  async updateProfile(userId: string, name: string) {
+    const user = await this.db.user.update({
+      where: { id: userId },
+      data: {
+        name: name.trim(),
+      },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        role: true,
+        updatedAt: true,
+      },
+    });
+
+    return user;
+  }
+
+  // CHANGE PASSWORD
+  async changePassword(
+    userId: string,
+    currentPassword: string,
+    newPassword: string,
+  ) {
+    const user = await this.db.user.findUnique({
+      where: { id: userId },
+    });
+
+    if (!user || !user.password) {
+      throw new BadRequestException(
+        'Akun ini menggunakan autentikasi eksternal tanpa password lokal.',
+      );
+    }
+
+    if (!verifyPassword(currentPassword, user.password)) {
+      throw new UnauthorizedException('Password lama tidak sesuai.');
+    }
+
+    await this.db.user.update({
+      where: { id: userId },
+      data: {
+        password: hashPassword(newPassword),
+      },
+    });
+
+    return {
+      message: 'Password berhasil diperbarui.',
+    };
   }
 }

@@ -121,6 +121,13 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
     }));
   }, [orders]);
 
+  // Pengecekan ketersediaan data
+  const hasSalesData = orders.length > 0;
+
+  const hasSoldTickets = occupancyByCategory.some(
+    (c) => c.sold > 0
+  );
+
   return (
     <div
       className="grid grid-cols-1 gap-5 lg:grid-cols-2"
@@ -137,39 +144,48 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
         </CardHeader>
 
         <CardContent className="h-64">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={revenueByEvent}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+          {!hasSalesData ? (
+            <div className="flex h-full items-center justify-center text-xs text-slate-500">
+              Belum ada data transaksi pesanan untuk ditampilkan.
+            </div>
+          ) : (
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={revenueByEvent}>
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="#1e293b"
+                />
 
-              <XAxis
-                dataKey="name"
-                tick={{ fill: '#94a3b8', fontSize: 11 }}
-              />
+                <XAxis
+                  dataKey="name"
+                  tick={{ fill: '#94a3b8', fontSize: 11 }}
+                />
 
-              <YAxis
-                tickFormatter={formatCompactIdr}
-                tick={{ fill: '#94a3b8', fontSize: 11 }}
-              />
+                <YAxis
+                  tickFormatter={formatCompactIdr}
+                  tick={{ fill: '#94a3b8', fontSize: 11 }}
+                />
 
-              <Tooltip
-                formatter={(val: number) => [
-                  `Rp ${val.toLocaleString('id-ID')}`,
-                  'Pendapatan',
-                ]}
-                contentStyle={{
-                  background: '#020617',
-                  border: '1px solid #334155',
-                  borderRadius: 12,
-                }}
-              />
+                <Tooltip
+                  formatter={(val: number) => [
+                    `Rp ${val.toLocaleString('id-ID')}`,
+                    'Pendapatan',
+                  ]}
+                  contentStyle={{
+                    background: '#020617',
+                    border: '1px solid #334155',
+                    borderRadius: 12,
+                  }}
+                />
 
-              <Bar
-                dataKey="revenue"
-                fill="#f97316"
-                radius={[6, 6, 0, 0]}
-              />
-            </BarChart>
-          </ResponsiveContainer>
+                <Bar
+                  dataKey="revenue"
+                  fill="#f97316"
+                  radius={[6, 6, 0, 0]}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          )}
         </CardContent>
       </Card>
 
@@ -183,34 +199,42 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
         </CardHeader>
 
         <CardContent className="h-64">
-          <ResponsiveContainer width="100%" height="100%">
-            <PieChart>
-              <Pie
-                data={occupancyByCategory}
-                dataKey="sold"
-                nameKey="name"
-                cx="50%"
-                cy="50%"
-                outerRadius={82}
-                label
-              >
-                {occupancyByCategory.map((_, index) => (
-                  <Cell
-                    key={index}
-                    fill={CHART_COLORS[index % CHART_COLORS.length]}
-                  />
-                ))}
-              </Pie>
+          {!hasSoldTickets ? (
+            <div className="flex h-full items-center justify-center text-xs text-slate-500">
+              Belum ada tiket yang terjual pada kategori acara mana pun.
+            </div>
+          ) : (
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={occupancyByCategory}
+                  dataKey="sold"
+                  nameKey="name"
+                  cx="50%"
+                  cy="50%"
+                  outerRadius={82}
+                  label
+                >
+                  {occupancyByCategory.map((_, index) => (
+                    <Cell
+                      key={index}
+                      fill={
+                        CHART_COLORS[index % CHART_COLORS.length]
+                      }
+                    />
+                  ))}
+                </Pie>
 
-              <Tooltip
-                contentStyle={{
-                  background: '#020617',
-                  border: '1px solid #334155',
-                  borderRadius: 12,
-                }}
-              />
-            </PieChart>
-          </ResponsiveContainer>
+                <Tooltip
+                  contentStyle={{
+                    background: '#020617',
+                    border: '1px solid #334155',
+                    borderRadius: 12,
+                  }}
+                />
+              </PieChart>
+            </ResponsiveContainer>
+          )}
         </CardContent>
       </Card>
 
@@ -224,44 +248,50 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
         </CardHeader>
 
         <CardContent className="h-64">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={dailySales}>
-              <CartesianGrid
-                strokeDasharray="3 3"
-                stroke="#1e293b"
-              />
+          {!hasSalesData ? (
+            <div className="flex h-full items-center justify-center text-xs text-slate-500">
+              Belum ada data transaksi pesanan untuk ditampilkan.
+            </div>
+          ) : (
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={dailySales}>
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="#1e293b"
+                />
 
-              <XAxis
-                dataKey="date"
-                tick={{ fill: '#94a3b8', fontSize: 11 }}
-              />
+                <XAxis
+                  dataKey="date"
+                  tick={{ fill: '#94a3b8', fontSize: 11 }}
+                />
 
-              <YAxis
-                tickFormatter={formatCompactIdr}
-                tick={{ fill: '#94a3b8', fontSize: 11 }}
-              />
+                <YAxis
+                  tickFormatter={formatCompactIdr}
+                  tick={{ fill: '#94a3b8', fontSize: 11 }}
+                />
 
-              <Tooltip
-                formatter={(val: number) => [
-                  `Rp ${val.toLocaleString('id-ID')}`,
-                  'Transaksi',
-                ]}
-                contentStyle={{
-                  background: '#020617',
-                  border: '1px solid #334155',
-                  borderRadius: 12,
-                }}
-              />
+                <Tooltip
+                  formatter={(val: number) => [
+                    `Rp ${val.toLocaleString('id-ID')}`,
+                    'Transaksi',
+                  ]}
+                  contentStyle={{
+                    background: '#020617',
+                    border: '1px solid #334155',
+                    borderRadius: 12,
+                  }}
+                />
 
-              <Area
-                type="monotone"
-                dataKey="amount"
-                stroke="#f97316"
-                fill="#f97316"
-                fillOpacity={0.2}
-              />
-            </AreaChart>
-          </ResponsiveContainer>
+                <Area
+                  type="monotone"
+                  dataKey="amount"
+                  stroke="#f97316"
+                  fill="#f97316"
+                  fillOpacity={0.2}
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          )}
         </CardContent>
       </Card>
 

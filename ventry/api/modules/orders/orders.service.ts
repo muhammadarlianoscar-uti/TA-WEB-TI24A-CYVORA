@@ -26,25 +26,46 @@ export class OrdersService {
     items: { ticketTierId: string; quantity: number }[];
   }) {
     const mergedMap = new Map<string, number>();
+
     for (const item of payload.items) {
-      mergedMap.set(item.ticketTierId, (mergedMap.get(item.ticketTierId) || 0) + item.quantity);
+      mergedMap.set(
+        item.ticketTierId,
+        (mergedMap.get(item.ticketTierId) || 0) + item.quantity,
+      );
     }
 
-    const totalQty = Array.from(mergedMap.values()).reduce((sum, q) => sum + q, 0);
+    const totalQty = Array.from(mergedMap.values()).reduce(
+      (sum, q) => sum + q,
+      0,
+    );
+
     if (totalQty > MAX_TICKETS_PER_ORDER) {
-      throw new BadRequestException(`Maksimal pembelian ${MAX_TICKETS_PER_ORDER} tiket per transaksi.`);
+      throw new BadRequestException(
+        `Maksimal pembelian ${MAX_TICKETS_PER_ORDER} tiket per transaksi.`,
+      );
     }
 
     const cleanEmail = normalizeEmail(payload.buyerEmail);
 
     return this.db.$transaction(async (tx) => {
-      const event = await tx.event.findUnique({ where: { id: payload.eventId } });
+      const event = await tx.event.findUnique({
+        where: { id: payload.eventId },
+      });
+
       if (!event || event.status !== 'PUBLISHED') {
-        throw new BadRequestException('Acara tidak ditemukan atau belum dibuka untuk penjualan.');
+        throw new BadRequestException(
+          'Acara tidak ditemukan atau belum dibuka untuk penjualan.',
+        );
       }
 
       let totalAmount = 0;
-      const orderItemsData: { ticketTierId: string; quantity: number; unitPrice: number }[] = [];
+
+      const orderItemsData: {
+        ticketTierId: string;
+        quantity: number;
+        unitPrice: number;
+      }[] = [];
+
       const ticketsToCreate: {
         ticketCode: string;
         holderName: string;
@@ -53,9 +74,14 @@ export class OrdersService {
       }[] = [];
 
       for (const [ticketTierId, quantity] of mergedMap.entries()) {
-        const tier = await tx.ticketTier.findUnique({ where: { id: ticketTierId } });
+        const tier = await tx.ticketTier.findUnique({
+          where: { id: ticketTierId },
+        });
+
         if (!tier || tier.eventId !== event.id) {
-          throw new BadRequestException('Kategori tiket tidak valid untuk acara ini.');
+          throw new BadRequestException(
+            'Kategori tiket tidak valid untuk acara ini.',
+          );
         }
 
         const affectedRows = await tx.$executeRaw`
@@ -63,13 +89,21 @@ export class OrdersService {
           SET "sold" = "sold" + ${quantity}
           WHERE "id" = ${tier.id} AND ("quota" - "sold") >= ${quantity}
         `;
+
         if (affectedRows === 0) {
           const remaining = Math.max(0, tier.quota - tier.sold);
-          throw new BadRequestException(`Stok tiket ${tier.name} tersisa ${remaining}.`);
+          throw new BadRequestException(
+            `Stok tiket ${tier.name} tersisa ${remaining}.`,
+          );
         }
 
         totalAmount += tier.price * quantity;
-        orderItemsData.push({ ticketTierId: tier.id, quantity, unitPrice: tier.price });
+
+        orderItemsData.push({
+          ticketTierId: tier.id,
+          quantity,
+          unitPrice: tier.price,
+        });
 
         for (let i = 0; i < quantity; i++) {
           ticketsToCreate.push({
@@ -105,8 +139,58 @@ export class OrdersService {
   async getOrdersByEmail(email: string) {
     return this.db.order.findMany({
       where: { buyerEmail: normalizeEmail(email) },
-      include: { event: true, items: { include: { ticketTier: true } }, tickets: true },
+      include: {
+        event: true,
+        items: { include: { ticketTier: true } },
+        tickets: true,
+      },
       orderBy: { createdAt: 'desc' },
     });
+  }
+
+  // Mengambil seluruh pesanan milik pengguna yang sedang login.
+  async getMyOrders(userId: string, email: string) {
+    return this.db.order.findMany({
+      where: {
+        OR: [{ userId }, { buyerEmail: normalizeEmail(email) }],
+      },
+      include: {
+        event: true,
+        items: { include: { ticketTier: true } },
+        tickets: true,
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
+  // Mengambil detail pesanan berdasarkan kode pesanan.
+  async getOrderByCode(
+    orderCode: string,
+    requester: { userId: string; email: string; role: string },
+  ) {
+    const order = await this.db.order.findUnique({
+      where: { orderCode },
+      include: {
+        event: true,
+        items: { include: { ticketTier: true } },
+        tickets: { include: { ticketTier: true } },
+      },
+    });
+
+    if (!order) {
+      throw new NotFoundException('Pesanan tidak ditemukan.');
+    }
+
+    const isOwner =
+      order.userId === requester.userId ||
+      order.buyerEmail === normalizeEmail(requester.email);
+
+    if (!isOwner && requester.role !== 'ADMIN') {
+      throw new ForbiddenException(
+        'Anda tidak memiliki akses ke pesanan ini.',
+      );
+    }
+
+    return order;
   }
 }

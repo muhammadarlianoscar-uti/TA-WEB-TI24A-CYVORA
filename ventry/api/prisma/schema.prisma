@@ -1,8 +1,6 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -18,7 +16,7 @@ model User {
   name        String
   password    String?
   firebaseUid String?  @unique
-  role        String   @default("USER") // Pilihan: USER, STAFF, ADMIN
+  role        String   @default("USER")
   orders      Order[]
   tickets     Ticket[]
   createdAt   DateTime @default(now())
@@ -31,7 +29,6 @@ model EventCategory {
   slug   String  @unique
   events Event[]
 }
-
 
 model Event {
   id          String        @id @default(cuid())
@@ -50,11 +47,15 @@ model Event {
   orders      Order[]
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
+
+  @@index([categoryId])
+  @@index([status, eventDate])
+  @@index([city])
 }
 
 model TicketTier {
   id         String      @id @default(cuid())
-  name       String      // Contoh: Regular, VIP, VVIP
+  name       String
   price      Int
   quota      Int
   sold       Int         @default(0)
@@ -79,6 +80,10 @@ model Order {
   items         OrderItem[]
   tickets       Ticket[]
   createdAt     DateTime    @default(now())
+
+  @@index([buyerEmail])
+  @@index([eventId])
+  @@index([paymentStatus])
 }
 
 model OrderItem {
@@ -95,7 +100,7 @@ model Ticket {
   id           String     @id @default(cuid())
   ticketCode   String     @unique
   holderName   String
-  status       String     @default("VALID") // VALID, USED, CANCELLED
+  status       String     @default("VALID")
   checkedInAt  DateTime?
   orderId      String
   order        Order      @relation(fields: [orderId], references: [id])
@@ -104,6 +109,9 @@ model Ticket {
   userId       String?
   user         User?      @relation(fields: [userId], references: [id])
   createdAt    DateTime   @default(now())
+
+  @@index([status])
+  @@index([orderId])
 }
 
 model SiteSetting {

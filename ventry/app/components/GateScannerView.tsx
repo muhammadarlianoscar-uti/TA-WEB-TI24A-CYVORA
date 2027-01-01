@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
-import { QrCode } from 'lucide-react';
+import { QrCode, ShieldCheck } from 'lucide-react';
 import { UserProfile } from '../types/ventry';
+import { Badge } from './ui/badge';
 
 interface ScanResult {
   status: 'VALID' | 'USED' | 'ERROR';
@@ -35,6 +36,10 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
             Validasi satu kali kode tiket pengunjung di pintu masuk acara.
           </p>
         </div>
+        <Badge variant="success">
+          <ShieldCheck className="mr-1 h-3.5 w-3.5" />
+          Petugas: {user?.name || 'Gate Staff'} ({user?.role || 'STAFF'})
+        </Badge>
       </div>
     </section>
   );

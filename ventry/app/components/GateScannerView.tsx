@@ -138,6 +138,11 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
 
             <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-[11px] text-slate-400">
               <p className="font-semibold text-slate-300">Skenario Pengujian Gate:</p>
+              <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                <li>Salin kode tiket aktif (`VTR-...`) dari halaman Tiket Saya lalu scan 1× (status hijau).</li>
+                <li>Scan ulang kode yang sama untuk memverifikasi pencegahan duplikasi (status kuning).</li>
+                <li>Masukkan `VTR-00000000` untuk menguji tiket tidak terdaftar (status merah).</li>
+              </ul>
             </div>
           </CardContent>
         </Card>

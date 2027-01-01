@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { QrCode, ShieldCheck, ScanLine, Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 import { UserProfile } from '../types/ventry';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
@@ -32,6 +33,63 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
     inputRef.current?.focus();
   }, []);
 
+  const handleScanSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const code = ticketCode.trim().toUpperCase();
+    if (!/^VTR-[A-Z0-9]{4,12}$/.test(code)) {
+      toast.error('Format kode tiket harus seperti VTR-XXXXXXXX.');
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const res = await fetch('/api/tickets/scan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ticketCode: code }),
+      });
+      const body = await res.json();
+      const now = new Date().toLocaleTimeString('id-ID');
+
+      if (!res.ok) {
+        const errMessage =
+          typeof body?.error === 'string'
+            ? body.error
+            : body?.error?.message || body?.message || 'Tiket tidak valid.';
+        const isUsed = errMessage.toUpperCase().includes('SUDAH DIGUNAKAN');
+        const result: ScanResult = {
+          status: isUsed ? 'USED' : 'ERROR',
+          ticketCode: code,
+          message: errMessage,
+          timestamp: now,
+        };
+        setLastResult(result);
+        setLogs((prev) => [result, ...prev.slice(0, 19)]);
+        toast.error(errMessage);
+        return;
+      }
+
+      const successResult: ScanResult = {
+        status: 'VALID',
+        ticketCode: body.ticketCode,
+        holderName: body.holderName,
+        eventTitle: body.ticketTier?.event?.title,
+        tierName: body.ticketTier?.name,
+        message: 'Tiket VALID! Pengunjung diperbolehkan masuk.',
+        timestamp: now,
+      };
+      setLastResult(successResult);
+      setLogs((prev) => [successResult, ...prev.slice(0, 19)]);
+      toast.success(`Check-in berhasil: ${body.holderName}`);
+    } catch {
+      toast.error('Gagal terhubung ke server validasi tiket.');
+    } finally {
+      setLoading(false);
+      setTicketCode('');
+      inputRef.current?.focus();
+    }
+  };
+
   return (
     <section className="space-y-6 animate-fade-in">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -59,7 +117,7 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={(e) => e.preventDefault()} className="space-y-3">
+            <form onSubmit={handleScanSubmit} className="space-y-3">
               <div className="space-y-1.5">
                 <Label htmlFor="ticket-code-input">Kode E-Ticket</Label>
                 <Input

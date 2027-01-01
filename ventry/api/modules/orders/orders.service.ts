@@ -1,0 +1,112 @@
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { DatabaseService } from '../../database/database.service.js';
+import {
+  generateOrderCode,
+  generateTicketCode,
+  normalizeEmail,
+} from '../../lib/formatters.js';
+
+const MAX_TICKETS_PER_ORDER = 10;
+
+@Injectable()
+export class OrdersService {
+  constructor(private db: DatabaseService) {}
+
+  async createOrder(payload: {
+    eventId: string;
+    buyerName: string;
+    buyerEmail: string;
+    buyerPhone: string;
+    userId?: string;
+    items: { ticketTierId: string; quantity: number }[];
+  }) {
+    const mergedMap = new Map<string, number>();
+    for (const item of payload.items) {
+      mergedMap.set(item.ticketTierId, (mergedMap.get(item.ticketTierId) || 0) + item.quantity);
+    }
+
+    const totalQty = Array.from(mergedMap.values()).reduce((sum, q) => sum + q, 0);
+    if (totalQty > MAX_TICKETS_PER_ORDER) {
+      throw new BadRequestException(`Maksimal pembelian ${MAX_TICKETS_PER_ORDER} tiket per transaksi.`);
+    }
+
+    const cleanEmail = normalizeEmail(payload.buyerEmail);
+
+    return this.db.$transaction(async (tx) => {
+      const event = await tx.event.findUnique({ where: { id: payload.eventId } });
+      if (!event || event.status !== 'PUBLISHED') {
+        throw new BadRequestException('Acara tidak ditemukan atau belum dibuka untuk penjualan.');
+      }
+
+      let totalAmount = 0;
+      const orderItemsData: { ticketTierId: string; quantity: number; unitPrice: number }[] = [];
+      const ticketsToCreate: {
+        ticketCode: string;
+        holderName: string;
+        ticketTierId: string;
+        userId?: string;
+      }[] = [];
+
+      for (const [ticketTierId, quantity] of mergedMap.entries()) {
+        const tier = await tx.ticketTier.findUnique({ where: { id: ticketTierId } });
+        if (!tier || tier.eventId !== event.id) {
+          throw new BadRequestException('Kategori tiket tidak valid untuk acara ini.');
+        }
+
+        const affectedRows = await tx.$executeRaw`
+          UPDATE "TicketTier"
+          SET "sold" = "sold" + ${quantity}
+          WHERE "id" = ${tier.id} AND ("quota" - "sold") >= ${quantity}
+        `;
+        if (affectedRows === 0) {
+          const remaining = Math.max(0, tier.quota - tier.sold);
+          throw new BadRequestException(`Stok tiket ${tier.name} tersisa ${remaining}.`);
+        }
+
+        totalAmount += tier.price * quantity;
+        orderItemsData.push({ ticketTierId: tier.id, quantity, unitPrice: tier.price });
+
+        for (let i = 0; i < quantity; i++) {
+          ticketsToCreate.push({
+            ticketCode: generateTicketCode(),
+            holderName: payload.buyerName.trim(),
+            ticketTierId: tier.id,
+            userId: payload.userId,
+          });
+        }
+      }
+
+      return tx.order.create({
+        data: {
+          orderCode: generateOrderCode(),
+          buyerName: payload.buyerName.trim(),
+          buyerEmail: cleanEmail,
+          buyerPhone: payload.buyerPhone.trim(),
+          totalAmount,
+          eventId: event.id,
+          userId: payload.userId,
+          items: { create: orderItemsData },
+          tickets: { create: ticketsToCreate },
+        },
+        include: {
+          event: true,
+          items: { include: { ticketTier: true } },
+          tickets: true,
+        },
+      });
+    });
+  }
+
+  async getOrdersByEmail(email: string) {
+    return this.db.order.findMany({
+      where: { buyerEmail: normalizeEmail(email) },
+      include: { event: true, items: { include: { ticketTier: true } }, tickets: true },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+}

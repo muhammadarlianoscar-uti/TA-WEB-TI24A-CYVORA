@@ -115,6 +115,46 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
     return null;
   };
 
+  const handleCreateEvent = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const err = validateEventForm();
+    if (err) {
+      toast.error(err);
+      return;
+    }
+
+    try {
+      setSubmittingEvent(true);
+      const res = await fetch('/api/admin/events', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(eventForm),
+      });
+      if (!res.ok) throw new Error('Gagal menambahkan acara baru.');
+
+      toast.success('Acara berhasil dipublikasikan!');
+      setIsCreateOpen(false);
+      setEventForm({
+        title: '',
+        description: '',
+        venue: '',
+        city: '',
+        eventDate: '',
+        categoryId: '',
+        tiers: [{ name: 'Regular', price: 150000, quota: 100 }],
+      });
+      await loadDashboardData();
+      onEventsMutated?.();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Terjadi kesalahan.');
+    } finally {
+      setSubmittingEvent(false);
+    }
+  };
+
   return (
     <section className="space-y-6 animate-fade-in">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -246,7 +286,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
         title="Tambah Acara Baru"
         description="Lengkapi informasi acara dan minimal satu kategori tiket (TicketTier)."
       >
-        <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
+        <form onSubmit={handleCreateEvent} className="space-y-4">
           <div className="space-y-1.5">
             <Label>Judul Acara</Label>
             <Input

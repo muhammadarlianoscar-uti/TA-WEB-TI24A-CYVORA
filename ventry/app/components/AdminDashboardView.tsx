@@ -18,9 +18,13 @@ import { DashboardCharts } from './DashboardCharts';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Dialog } from './ui/dialog';
 import { Input } from './ui/input';
+import { Label } from './ui/label';
+import { Select } from './ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
+import { Textarea } from './ui/textarea';
 
 interface AdminDashboardViewProps {
   token: string | null;
@@ -53,7 +57,17 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   const [orders, setOrders] = useState<any[]>([]);
   const [eventSearch, setEventSearch] = useState('');
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [submittingEvent, setSubmittingEvent] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<EventItem | null>(null);
+  const [eventForm, setEventForm] = useState({
+    title: '',
+    description: '',
+    venue: '',
+    city: '',
+    eventDate: '',
+    categoryId: '',
+    tiers: [{ name: 'Regular', price: 150000, quota: 100 }],
+  });
 
   const filteredEvents = events.filter((ev) =>
     `${ev.title} ${ev.city} ${ev.venue}`.toLowerCase().includes(eventSearch.toLowerCase()),
@@ -212,6 +226,68 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
         <TabsContent value="orders" />
         <TabsContent value="settings" />
       </Tabs>
+
+      <Dialog
+        open={isCreateOpen}
+        onOpenChange={setIsCreateOpen}
+        title="Tambah Acara Baru"
+        description="Lengkapi informasi acara dan minimal satu kategori tiket (TicketTier)."
+      >
+        <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
+          <div className="space-y-1.5">
+            <Label>Judul Acara</Label>
+            <Input
+              value={eventForm.title}
+              onChange={(e) => setEventForm({ ...eventForm, title: e.target.value })}
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label>Venue</Label>
+              <Input
+                value={eventForm.venue}
+                onChange={(e) => setEventForm({ ...eventForm, venue: e.target.value })}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label>Kota</Label>
+              <Input
+                value={eventForm.city}
+                onChange={(e) => setEventForm({ ...eventForm, city: e.target.value })}
+              />
+            </div>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label>Tanggal & Waktu</Label>
+              <Input
+                type="datetime-local"
+                value={eventForm.eventDate}
+                onChange={(e) => setEventForm({ ...eventForm, eventDate: e.target.value })}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label>Kategori</Label>
+              <Select
+                value={eventForm.categoryId}
+                onChange={(e) => setEventForm({ ...eventForm, categoryId: e.target.value })}
+              >
+                <option value="">Pilih kategori...</option>
+                {categories.map((c) => (
+                  <option key={c.id} value={c.id}>{c.name}</option>
+                ))}
+              </Select>
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            <Label>Deskripsi</Label>
+            <Textarea
+              value={eventForm.description}
+              onChange={(e) => setEventForm({ ...eventForm, description: e.target.value })}
+            />
+          </div>
+        </form>
+      </Dialog>
     </section>
   );
 };

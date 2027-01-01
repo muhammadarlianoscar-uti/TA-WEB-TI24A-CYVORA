@@ -41,6 +41,9 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
           Petugas: {user?.name || 'Gate Staff'} ({user?.role || 'STAFF'})
         </Badge>
       </div>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12" id="scanner-body">
+      </div>
     </section>
   );
 };

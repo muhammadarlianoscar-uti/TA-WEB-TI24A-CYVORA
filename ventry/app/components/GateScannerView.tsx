@@ -3,6 +3,7 @@ import { QrCode, ShieldCheck } from 'lucide-react';
 import { UserProfile } from '../types/ventry';
 import { Badge } from './ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Input } from './ui/input';
 import { Label } from './ui/label';
 
 interface ScanResult {
@@ -56,6 +57,15 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
             <form onSubmit={(e) => e.preventDefault()} className="space-y-3">
               <div className="space-y-1.5">
                 <Label htmlFor="ticket-code-input">Kode E-Ticket</Label>
+                <Input
+                  id="ticket-code-input"
+                  ref={inputRef}
+                  value={ticketCode}
+                  onChange={(e) => setTicketCode(e.target.value.toUpperCase())}
+                  placeholder="VTR-XXXXXXXX"
+                  className="font-mono text-base tracking-wider"
+                  autoComplete="off"
+                />
               </div>
             </form>
           </CardContent>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { EventItem, UserProfile } from '../types/ventry';
 
 interface AdminDashboardViewProps {
@@ -19,5 +19,17 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   user,
   onEventsMutated,
 }) => {
+  const [activeTab, setActiveTab] = useState('overview');
+  const [loading, setLoading] = useState(false);
+  const [summary, setSummary] = useState<SummaryData>({
+    totalEvents: 0,
+    totalOrders: 0,
+    totalTickets: 0,
+    totalRevenue: 0,
+  });
+  const [events, setEvents] = useState<EventItem[]>([]);
+  const [categories, setCategories] = useState<{ id: string; name: string; slug: string }[]>([]);
+  const [orders, setOrders] = useState<any[]>([]);
+
   return <section />;
 };

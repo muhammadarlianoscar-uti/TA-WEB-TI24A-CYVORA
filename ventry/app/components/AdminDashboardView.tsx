@@ -17,6 +17,7 @@ import { DashboardCharts } from './DashboardCharts';
 import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Input } from './ui/input';
+import { Table, TableHead, TableHeader, TableRow } from './ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 
 interface AdminDashboardViewProps {
@@ -160,6 +161,19 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                 </Button>
               </div>
             </CardHeader>
+            <CardContent className="p-0">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Judul & Lokasi</TableHead>
+                    <TableHead>Kategori</TableHead>
+                    <TableHead>Tanggal</TableHead>
+                    <TableHead>Terjual / Kuota</TableHead>
+                    <TableHead className="text-right">Aksi</TableHead>
+                  </TableRow>
+                </TableHeader>
+              </Table>
+            </CardContent>
           </Card>
         </TabsContent>
 

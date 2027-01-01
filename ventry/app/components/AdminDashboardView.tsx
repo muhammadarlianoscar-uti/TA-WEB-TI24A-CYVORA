@@ -45,6 +45,11 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   const [events, setEvents] = useState<EventItem[]>([]);
   const [categories, setCategories] = useState<{ id: string; name: string; slug: string }[]>([]);
   const [orders, setOrders] = useState<any[]>([]);
+  const [eventSearch, setEventSearch] = useState('');
+
+  const filteredEvents = events.filter((ev) =>
+    `${ev.title} ${ev.city} ${ev.venue}`.toLowerCase().includes(eventSearch.toLowerCase()),
+  );
 
   const loadDashboardData = useCallback(async () => {
     if (!token) return;

@@ -8,12 +8,15 @@ import {
   DollarSign,
   Ticket,
   TrendingUp,
+  Plus,
+  Search,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { EventItem, UserProfile } from '../types/ventry';
 import { DashboardCharts } from './DashboardCharts';
 import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Input } from './ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 
 interface AdminDashboardViewProps {
@@ -46,6 +49,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   const [categories, setCategories] = useState<{ id: string; name: string; slug: string }[]>([]);
   const [orders, setOrders] = useState<any[]>([]);
   const [eventSearch, setEventSearch] = useState('');
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
 
   const filteredEvents = events.filter((ev) =>
     `${ev.title} ${ev.city} ${ev.venue}`.toLowerCase().includes(eventSearch.toLowerCase()),
@@ -140,6 +144,20 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               <div>
                 <CardTitle>Daftar Acara ({filteredEvents.length})</CardTitle>
                 <CardDescription>Kelola jadwal konser dan pantau ketersediaan kuota tier.</CardDescription>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <div className="relative w-full sm:w-56">
+                  <Search className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
+                  <Input
+                    value={eventSearch}
+                    onChange={(e) => setEventSearch(e.target.value)}
+                    placeholder="Cari acara..."
+                    className="pl-9"
+                  />
+                </div>
+                <Button size="sm" onClick={() => setIsCreateOpen(true)}>
+                  <Plus className="h-4 w-4" /> Tambah Acara
+                </Button>
               </div>
             </CardHeader>
           </Card>

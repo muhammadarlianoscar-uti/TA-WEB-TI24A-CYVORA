@@ -135,6 +135,10 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
                 Validasi & Check-In
               </Button>
             </form>
+
+            <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-[11px] text-slate-400">
+              <p className="font-semibold text-slate-300">Skenario Pengujian Gate:</p>
+            </div>
           </CardContent>
         </Card>
       </div>

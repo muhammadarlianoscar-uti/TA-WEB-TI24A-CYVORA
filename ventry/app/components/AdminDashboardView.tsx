@@ -102,6 +102,19 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
     loadDashboardData();
   }, [loadDashboardData]);
 
+  const validateEventForm = (): string | null => {
+    if (eventForm.title.trim().length < 3) return 'Judul acara minimal 3 karakter.';
+    if (!eventForm.venue.trim() || !eventForm.city.trim()) return 'Venue dan kota wajib diisi.';
+    if (!eventForm.eventDate) return 'Tanggal & waktu acara wajib ditentukan.';
+    if (!eventForm.categoryId) return 'Pilih salah satu kategori acara.';
+    if (eventForm.tiers.length === 0) return 'Minimal 1 kategori tiket wajib dibuat.';
+    for (const t of eventForm.tiers) {
+      if (!t.name.trim()) return 'Nama setiap kategori tiket wajib diisi.';
+      if (t.price < 0 || t.quota <= 0) return 'Harga tidak boleh negatif dan kuota harus lebih dari 0.';
+    }
+    return null;
+  };
+
   return (
     <section className="space-y-6 animate-fade-in">
       <div className="flex flex-wrap items-center justify-between gap-3">

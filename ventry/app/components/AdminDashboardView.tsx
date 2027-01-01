@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   LayoutDashboard,
   CalendarDays,
@@ -6,6 +6,7 @@ import {
   Settings,
   RefreshCw,
 } from 'lucide-react';
+import { toast } from 'sonner';
 import { EventItem, UserProfile } from '../types/ventry';
 import { Button } from './ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
@@ -39,6 +40,35 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   const [events, setEvents] = useState<EventItem[]>([]);
   const [categories, setCategories] = useState<{ id: string; name: string; slug: string }[]>([]);
   const [orders, setOrders] = useState<any[]>([]);
+
+  const loadDashboardData = useCallback(async () => {
+    if (!token) return;
+    try {
+      setLoading(true);
+      const headers = { Authorization: `Bearer ${token}` };
+      const [sumRes, ordRes, evRes, catRes] = await Promise.all([
+        fetch('/api/admin/summary', { headers }),
+        fetch('/api/admin/orders', { headers }),
+        fetch('/api/events'),
+        fetch('/api/events/categories'),
+      ]);
+      if (!sumRes.ok || !ordRes.ok) {
+        throw new Error('Akses ditolak. Pastikan login sebagai ADMIN.');
+      }
+      setSummary(await sumRes.json());
+      setOrders(await ordRes.json());
+      setEvents(await evRes.json());
+      setCategories(await catRes.json());
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Gagal memuat data admin.');
+    } finally {
+      setLoading(false);
+    }
+  }, [token]);
+
+  useEffect(() => {
+    loadDashboardData();
+  }, [loadDashboardData]);
 
   return (
     <section className="space-y-6 animate-fade-in">

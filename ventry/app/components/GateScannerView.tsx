@@ -213,6 +213,57 @@ export const GateScannerView: React.FC<GateScannerViewProps> = ({ user }) => {
               </CardContent>
             </Card>
           </div>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0">
+              <CardTitle>Riwayat Scan Sesi Ini ({logs.length})</CardTitle>
+              {logs.length > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    setLogs([]);
+                    setLastResult(null);
+                    inputRef.current?.focus();
+                  }}
+                >
+                  Reset Log
+                </Button>
+              )}
+            </CardHeader>
+            <CardContent className="max-h-60 space-y-2 overflow-y-auto">
+              {logs.map((log, i) => (
+                <div
+                  key={`${log.ticketCode}-${i}`}
+                  className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs"
+                >
+                  <div>
+                    <p className="font-mono font-semibold text-white">{log.ticketCode}</p>
+                    <p className="text-[11px] text-slate-400">{log.holderName || log.message}</p>
+                  </div>
+                  <div className="text-right">
+                    <Badge
+                      variant={
+                        log.status === 'VALID'
+                          ? 'success'
+                          : log.status === 'USED'
+                            ? 'warning'
+                            : 'destructive'
+                      }
+                    >
+                      {log.status}
+                    </Badge>
+                    <p className="mt-1 text-[10px] text-slate-500">{log.timestamp}</p>
+                  </div>
+                </div>
+              ))}
+              {logs.length === 0 && (
+                <p className="py-4 text-center text-xs text-slate-500">
+                  Belum ada riwayat pemindaian pada sesi ini.
+                </p>
+              )}
+            </CardContent>
+          </Card>
         </div>
       </div>
     </section>

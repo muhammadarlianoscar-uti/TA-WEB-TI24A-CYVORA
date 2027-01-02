@@ -72,6 +72,18 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         {/* Area daftar item tiket yang dapat digulir vertikal */}
         <div className="flex-1 space-y-3 overflow-y-auto p-5">
+          {/* Tampilan kosong di tengah panel saat belum ada tiket di keranjang */}
+          {items.length === 0 && (
+            <div className="flex h-full flex-col items-center justify-center text-center text-slate-400">
+              <ShoppingBag className="mb-3 h-10 w-10 opacity-40" />
+              <p className="text-sm font-medium text-slate-300">
+                Keranjang Anda masih kosong
+              </p>
+              <p className="mt-1 text-xs">
+                Pilih konser favorit dan tambahkan tiket terlebih dahulu.
+              </p>
+            </div>
+          )}
           {items.map((item) => (
             <div
               key={item.ticketTierId}

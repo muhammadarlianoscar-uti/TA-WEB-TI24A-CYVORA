@@ -32,6 +32,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [buyerEmail, setBuyerEmail] = useState(user?.email || '');
   const [buyerPhone, setBuyerPhone] = useState('');
 
+  // State pesan validasi untuk ditampilkan saat data pembeli belum sesuai
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
   // Jangan merender modal ke DOM saat sedang tertutup
   if (!isOpen) return null;
 
@@ -40,6 +43,24 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     (sum, item) => sum + item.unitPrice * item.quantity,
     0,
   );
+
+  // Memvalidasi input identitas pembeli sebelum berpindah ke langkah konfirmasi
+  const handleProceedToConfirm = () => {
+    if (buyerName.trim().length < 2) {
+      setErrorMsg('Nama lengkap pembeli wajib diisi.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyerEmail.trim())) {
+      setErrorMsg('Format email penerima tiket tidak valid.');
+      return;
+    }
+    if (!/^[0-9]{10,15}$/.test(buyerPhone.replace(/[\s-]/g, ''))) {
+      setErrorMsg('Nomor HP harus terdiri dari 10–15 digit angka.');
+      return;
+    }
+    setErrorMsg(null);
+    setStep('confirm');
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">

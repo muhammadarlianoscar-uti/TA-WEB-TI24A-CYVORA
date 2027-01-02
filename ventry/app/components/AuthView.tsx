@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Lock, Mail } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import { UserProfile } from '../types/ventry';
 
 // Kontrak props untuk meneruskan hasil autentikasi dan aksi batal ke komponen induk
@@ -9,9 +9,12 @@ interface AuthViewProps {
 }
 
 export const AuthView: React.FC<AuthViewProps> = ({ onSuccess, onCancel }) => {
-    // State terkontrol untuk menampung kredensial login pengguna
+  // State terkontrol untuk menampung kredensial login pengguna
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+
+  // State untuk mengatur apakah teks password ditampilkan atau disembunyikan
+  const [showPassword, setShowPassword] = useState(false);
 
   return (
     <section className="mx-auto max-w-md animate-fade-in py-6">
@@ -22,7 +25,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onSuccess, onCancel }) => {
         </p>
 
         <form className="mt-6 space-y-4">
-        {/* Field input email */}
+          {/* Field input email */}
           <div>
             <label className="mb-1.5 block text-xs font-medium text-slate-300">
               Email
@@ -47,15 +50,27 @@ export const AuthView: React.FC<AuthViewProps> = ({ onSuccess, onCancel }) => {
             <div className="relative">
               <Lock className="absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
               <input
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Minimal 6 karakter"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2 pl-10 pr-3 text-sm text-white placeholder-slate-500 focus:border-orange-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2 pl-10 pr-10 text-sm text-white placeholder-slate-500 focus:border-orange-500 focus:outline-none"
               />
+              {/* Tombol toggle visibilitas; pakai type="button" agar klik tidak memicu submit form */}
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="absolute right-3 top-2.5 text-slate-400 hover:text-white"
+              >
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4" />
+                ) : (
+                  <Eye className="h-4 w-4" />
+                )}
+              </button>
             </div>
           </div>
-          </form>>
+        </form>
       </div>
     </section>
   );

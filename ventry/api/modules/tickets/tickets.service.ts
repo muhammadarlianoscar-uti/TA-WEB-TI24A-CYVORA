@@ -79,4 +79,31 @@ export class TicketsService {
       include: { ticketTier: { include: { event: true } }, order: true },
     });
   }
+
+  async getGateStats(eventId?: string) {
+    const whereBase = eventId ? { ticketTier: { eventId } } : {};
+    const [totalValid, totalUsed, totalCancelled] = await Promise.all([
+      this.db.ticket.count({ where: { ...whereBase, status: 'VALID' } }),
+      this.db.ticket.count({ where: { ...whereBase, status: 'USED' } }),
+      this.db.ticket.count({ where: { ...whereBase, status: 'CANCELLED' } }),
+    ]);
+
+    const totalActive = totalValid + totalUsed;
+    return {
+      totalValid,
+      totalUsed,
+      totalCancelled,
+      totalActive,
+      checkInRate: totalActive > 0 ? Number(((totalUsed / totalActive) * 100).toFixed(1)) : 0,
+    };
+  }
+
+  async getRecentCheckIns(limit = 15) {
+    return this.db.ticket.findMany({
+      where: { status: 'USED', checkedInAt: { not: null } },
+      include: { ticketTier: { include: { event: true } } },
+      orderBy: { checkedInAt: 'desc' },
+      take: Math.min(Math.max(limit, 1), 50),
+    });
+  }
 }

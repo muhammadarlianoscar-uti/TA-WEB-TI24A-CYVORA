@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { CartItem, UserProfile } from '../types/ventry';
+import { ventryApi } from '../lib/api';
 
 // Kontrak props untuk mengatur visibilitas modal, item keranjang, profil user, dan callback aksi
 interface CheckoutModalProps {
@@ -35,6 +36,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   // State pesan validasi untuk ditampilkan saat data pembeli belum sesuai
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  // State loading saat proses pengiriman pesanan ke API sedang berlangsung
+  const [submitting, setSubmitting] = useState(false);
+
   // Jangan merender modal ke DOM saat sedang tertutup
   if (!isOpen) return null;
 
@@ -60,6 +64,43 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     }
     setErrorMsg(null);
     setStep('confirm');
+  };
+
+  // Mengelompokkan item keranjang berdasarkan eventId lalu membuat pesanan per acara ke API
+  const handleConfirmOrder = async () => {
+    try {
+      setSubmitting(true);
+      setErrorMsg(null);
+
+      const grouped = new Map<
+        string,
+        { ticketTierId: string; quantity: number }[]
+      >();
+      items.forEach((item) => {
+        const list = grouped.get(item.eventId) || [];
+        list.push({ ticketTierId: item.ticketTierId, quantity: item.quantity });
+        grouped.set(item.eventId, list);
+      });
+
+      for (const [eventId, orderItems] of grouped.entries()) {
+        await ventryApi.createOrder({
+          eventId,
+          buyerName: buyerName.trim(),
+          buyerEmail: buyerEmail.trim(),
+          buyerPhone: buyerPhone.replace(/[\s-]/g, ''),
+          userId: user?.id,
+          items: orderItems,
+        });
+      }
+
+      setStep('success');
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : 'Gagal memproses pesanan tiket.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (

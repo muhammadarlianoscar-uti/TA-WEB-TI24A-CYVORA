@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Search, Sparkles } from 'lucide-react';
+import { Calendar, MapPin, Search, Sparkles } from 'lucide-react';
 import { EventItem } from '../types/ventry';
 import { EventImage } from './EventImage';
 
@@ -104,6 +104,52 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             className="w-full rounded-xl border border-slate-700 bg-slate-900 py-2 pl-10 pr-4 text-sm text-white placeholder-slate-400 focus:border-orange-500 focus:outline-none"
           />
         </div>
+      </div>
+
+      {/* Grid responsif kartu acara dari hasil filter kategori dan pencarian */}
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {filteredEvents.map((ev) => (
+          <article
+            key={ev.id}
+            onClick={() => onSelectEvent(ev)}
+            className="group cursor-pointer overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 transition hover:-translate-y-1 hover:border-orange-500/60"
+          >
+            {/* Poster acara dengan badge kategori di sudut kiri atas */}
+            <div className="relative">
+              <EventImage
+                src={ev.posterUrl}
+                alt={ev.title}
+                className="aspect-[16/10] w-full"
+              />
+              <span className="absolute left-3 top-3 rounded-full bg-slate-950/85 px-2.5 py-1 text-[11px] font-semibold text-orange-300 backdrop-blur">
+                {ev.category.name}
+              </span>
+            </div>
+
+            {/* Ringkasan judul, jadwal, dan lokasi acara */}
+            <div className="space-y-3 p-5">
+              <h2 className="line-clamp-1 text-lg font-bold text-white group-hover:text-orange-400">
+                {ev.title}
+              </h2>
+              <div className="space-y-1.5 text-xs text-slate-400">
+                <p className="flex items-center gap-2">
+                  <Calendar className="h-3.5 w-3.5 text-orange-400" />
+                  {new Date(ev.eventDate).toLocaleDateString('id-ID', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                  })}
+                </p>
+                <p className="flex items-center gap-2">
+                  <MapPin className="h-3.5 w-3.5 text-orange-400" />
+                  <span className="line-clamp-1">
+                    {ev.venue}, {ev.city}
+                  </span>
+                </p>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

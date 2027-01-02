@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {Calendar, MapPin, Search } from 'lucide-react';
+import { Calendar, MapPin, Search } from 'lucide-react';
 
 // Struktur data tiket yang diterima dari endpoint GET /api/tickets
 interface TicketRecord {
@@ -138,6 +138,20 @@ export const TicketsHistoryView: React.FC<TicketsHistoryViewProps> = ({
                 {t.ticketTier.name} · {t.holderName}
               </p>
               <p className="font-mono text-xs text-slate-300">{t.ticketCode}</p>
+
+              {/* Metadata tanggal acara dan lokasi venue */}
+              <div className="flex flex-wrap justify-center gap-3 text-[11px] text-slate-400 sm:justify-start">
+                <span className="flex items-center gap-1">
+                  <Calendar className="h-3.5 w-3.5 text-orange-400" />
+                  {new Date(t.ticketTier.event.eventDate).toLocaleDateString(
+                    'id-ID',
+                  )}
+                </span>
+                <span className="flex items-center gap-1">
+                  <MapPin className="h-3.5 w-3.5 text-orange-400" />
+                  {t.ticketTier.event.venue}
+                </span>
+              </div>
             </div>
           </article>
         ))}

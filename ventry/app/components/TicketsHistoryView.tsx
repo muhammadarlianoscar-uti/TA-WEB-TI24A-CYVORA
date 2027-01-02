@@ -136,6 +136,14 @@ export const TicketsHistoryView: React.FC<TicketsHistoryViewProps> = ({
         ))}
       </div>
 
+      {/* Tampilan kosong saat proses muat selesai tetapi tidak ada tiket sesuai filter */}
+      {!loading && filteredTickets.length === 0 && (
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-10 text-center text-slate-400">
+          <Ticket className="mx-auto mb-2 h-8 w-8 opacity-40" />
+          <p className="text-sm">Belum ada e-ticket untuk filter ini.</p>
+        </div>
+      )}
+
       {/* Grid kartu e-ticket berisi status badge, judul acara, kategori tiket, pemegang, dan kode unik */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         {filteredTickets.map((t) => (

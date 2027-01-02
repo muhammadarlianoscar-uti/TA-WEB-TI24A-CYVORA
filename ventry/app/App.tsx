@@ -1,17 +1,49 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Navbar, ActivePage } from './components/Navbar';
-import { EventItem, UserProfile } from './types/ventry';
+import { CartItem, EventItem, UserProfile } from './types/ventry';
 import { ventryApi } from './lib/api';
 // 1. Tambahkan di bagian impor atas:
 import { AdminDashboardView } from './components/AdminDashboardView';
 import { GateScannerView } from './components/GateScannerView';
 import { Alert } from './components/ui/alert';
 
+// Kunci penyimpanan localStorage berversi agar mudah dikelola jika format data berubah
+const STORAGE_CART_KEY = 'ventry_cart_v1';
+const STORAGE_AUTH_KEY = 'ventry_auth_v1';
+
 export default function App() {
   // State pendukung dasar untuk navigasi dan sesi
   const [activePage, setActivePage] = useState<ActivePage>('catalog');
-  const [user, setUser] = useState<UserProfile | null>(null);
-  const [token, setToken] = useState<string | null>(null);
+
+  // Membaca profil pengguna dari localStorage saat inisialisasi agar sesi tidak hilang saat refresh
+  const [user, setUser] = useState<UserProfile | null>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_AUTH_KEY);
+      return saved ? (JSON.parse(saved)?.user ?? null) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  // Membaca token autentikasi dari localStorage saat inisialisasi
+  const [token, setToken] = useState<string | null>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_AUTH_KEY);
+      return saved ? (JSON.parse(saved)?.token ?? null) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  // Membaca isi keranjang dari localStorage dengan fallback array kosong jika data tidak valid
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_CART_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
 
   // State untuk menyimpan daftar acara, status pemuatan, dan pesan error dari API
   const [events, setEvents] = useState<EventItem[]>([]);
@@ -40,12 +72,24 @@ export default function App() {
     loadEvents();
   }, [loadEvents]);
 
+  // Menyimpan perubahan keranjang ke localStorage setiap kali isi cart berubah
+  useEffect(() => {
+    localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+  }, [cart]);
+
+  // Menyimpan sesi login ke localStorage saat user & token aktif, atau menghapusnya saat logout
+  useEffect(() => {
+    if (user && token) {
+      localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify({ user, token }));
+    } else {
+      localStorage.removeItem(STORAGE_AUTH_KEY);
+    }
+  }, [user, token]);
+
   return (
     <div className="min-h-screen bg-slate-950 text-white">
-      <main className="mx-auto max-w-6xl px-4 py-6"></main>
-      // 2. Tambahkan di dalam{' '}
-      <main>
-        :
+      <main className="mx-auto max-w-6xl px-4 py-6">
+      {/* // 2. Tambahkan di dalam{' '}  */}
         {activePage === 'admin' &&
           (user?.role === 'ADMIN' ? (
             <AdminDashboardView

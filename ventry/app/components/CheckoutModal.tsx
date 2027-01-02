@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import { Loader2, X } from 'lucide-react';
 import { CartItem, UserProfile } from '../types/ventry';
 import { ventryApi } from '../lib/api';
 

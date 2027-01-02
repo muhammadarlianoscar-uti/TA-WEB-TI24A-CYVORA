@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Calendar, MapPin, Minus, Plus } from 'lucide-react';
+import { ArrowLeft, Calendar, MapPin, Minus, Plus, ShoppingBag } from 'lucide-react';
 import { CartItem, EventItem, TicketTier } from '../types/ventry';
 import { EventImage } from './EventImage';
 
@@ -150,6 +150,27 @@ export const EventDetailView: React.FC<EventDetailViewProps> = ({
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
+
+                        {/* Tombol tambah ke keranjang sekaligus menampilkan subtotal dinamis */}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onAddToCart({
+                            eventId: event.id,
+                            eventTitle: event.title,
+                            posterUrl: event.posterUrl,
+                            ticketTierId: tier.id,
+                            tierName: tier.name,
+                            unitPrice: tier.price,
+                            maxQuota: remaining,
+                            quantity: qty,
+                          })
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-orange-400"
+                      >
+                        <ShoppingBag className="h-3.5 w-3.5" />
+                        Tambah · {formatRupiah(tier.price * qty)}
+                      </button>
                       </div>
                     </div>
                   )}

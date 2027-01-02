@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { Sparkles } from 'lucide-react';
 import { EventItem } from '../types/ventry';
+import { EventImage } from './EventImage';
 
 // Kontrak props untuk menerima data daftar acara, status pemuatan, dan callback aksi dari induk
 interface CatalogViewProps {
@@ -21,5 +23,30 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
 
-  return <section className="space-y-10 animate-fade-in" />;
+  return (
+    <section className="space-y-10 animate-fade-in">
+      {/* Hero Banner utama dengan poster konser, overlay gradasi, badge, dan judul promosi */}
+      <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900">
+        <EventImage
+          src="/assets/images/hero_mainstage_concert_1797145738997.jpg"
+          alt="Panggung konser utama Ventry"
+          className="h-72 w-full sm:h-96"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/40 bg-orange-500/15 px-3 py-1 text-xs font-semibold text-orange-300">
+            <Sparkles className="h-3.5 w-3.5" />
+            Musim Konser & Festival 2026–2027
+          </span>
+          <h1 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+            Experience Live Music Like Never Before
+          </h1>
+          <p className="mt-2 max-w-xl text-sm text-slate-300 sm:text-base">
+            Temukan jadwal konser terbaru, pilih kategori tiket terbaik, dan
+            dapatkan e-ticket QR resmi instan.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
 };

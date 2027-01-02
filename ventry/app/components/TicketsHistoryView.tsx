@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Search } from 'lucide-react';
+import {Calendar, MapPin, Search } from 'lucide-react';
 
 // Struktur data tiket yang diterima dari endpoint GET /api/tickets
 interface TicketRecord {

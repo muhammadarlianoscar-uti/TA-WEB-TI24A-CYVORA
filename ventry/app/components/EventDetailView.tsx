@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Calendar, MapPin } from 'lucide-react';
+import { ArrowLeft, Calendar, MapPin, Minus, Plus } from 'lucide-react';
 import { CartItem, EventItem, TicketTier } from '../types/ventry';
 import { EventImage } from './EventImage';
 
@@ -116,6 +116,43 @@ export const EventDetailView: React.FC<EventDetailViewProps> = ({
                       {isSoldOut ? 'Habis' : `Sisa ${remaining}`}
                     </span>
                   </div>
+
+                  {/* Kontrol pemilih kuantitas tiket; disembunyikan saat kuota habis */}
+                  {!isSoldOut && (
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-3">
+                      <div className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 p-1">
+                        {/* Batasi nilai minimum kuantitas agar tidak kurang dari 1 */}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setQuantities((prev) => ({
+                              ...prev,
+                              [tier.id]: Math.max(1, qty - 1),
+                            }))
+                          }
+                          className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-800"
+                        >
+                          <Minus className="h-3.5 w-3.5" />
+                        </button>
+                        <span className="w-6 text-center text-sm font-bold text-white">
+                          {qty}
+                        </span>
+                        {/* Batasi nilai maksimum kuantitas sesuai sisa kuota tier */}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setQuantities((prev) => ({
+                              ...prev,
+                              [tier.id]: Math.min(remaining, qty + 1),
+                            }))
+                          }
+                          className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-800"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               );
             })}

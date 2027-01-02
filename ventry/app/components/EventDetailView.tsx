@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Calendar, MapPin } from 'lucide-react';
-import { CartItem, EventItem } from '../types/ventry';
+import { CartItem, EventItem, TicketTier } from '../types/ventry';
 import { EventImage } from './EventImage';
 
 // Kontrak props untuk menerima data acara terpilih, aksi kembali, dan tambah tiket ke keranjang
@@ -9,6 +9,14 @@ interface EventDetailViewProps {
   onBack: () => void;
   onAddToCart: (item: CartItem) => void;
 }
+
+// Memformat nominal angka ke format mata uang Rupiah tanpa angka desimal
+const formatRupiah = (amount: number) =>
+  new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    maximumFractionDigits: 0,
+  }).format(amount);
 
 export const EventDetailView: React.FC<EventDetailViewProps> = ({
   event,
@@ -69,7 +77,50 @@ export const EventDetailView: React.FC<EventDetailViewProps> = ({
             {event.description}
           </p>
         </div>
-        <div className="lg:col-span-5" id="tier-panel" />
+        </div>
+
+        {/* mengganti placeholder tier-panel dengan panel daftar kategori tiket */}
+        {/* Panel samping daftar kategori tiket beserta harga Rupiah dan indikator sisa kuota */}
+        <aside className="space-y-4 rounded-3xl border border-slate-800 bg-slate-900 p-6 lg:col-span-5 lg:self-start">
+          <h2 className="text-lg font-bold text-white">Pilih Kategori Tiket</h2>
+          <div className="space-y-3">
+            {event.tiers.map((tier: TicketTier) => {
+              // Menghitung sisa kuota tiket dan mencegah angka negatif
+              const remaining = Math.max(0, tier.quota - tier.sold);
+              const isSoldOut = remaining === 0;
+              const qty = quantities[tier.id] || 1;
+
+              return (
+                <div
+                  key={tier.id}
+                  className={`rounded-2xl border p-4 ${
+                    isSoldOut
+                      ? 'border-slate-800 bg-slate-950/60 opacity-60'
+                      : 'border-slate-700 bg-slate-950'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 className="font-bold text-white">{tier.name}</h3>
+                      <p className="text-sm font-semibold text-orange-400">
+                        {formatRupiah(tier.price)}
+                      </p>
+                    </div>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                        isSoldOut
+                          ? 'bg-red-500/15 text-red-400'
+                          : 'bg-emerald-500/15 text-emerald-400'
+                      }`}
+                    >
+                      {isSoldOut ? 'Habis' : `Sisa ${remaining}`}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </aside>
       </div>
     </section>
   );

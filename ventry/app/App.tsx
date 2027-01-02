@@ -2,7 +2,12 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Navbar, ActivePage } from './components/Navbar';
 import { CartItem, EventItem, UserProfile } from './types/ventry';
 import { ventryApi } from './lib/api';
-// 1. Tambahkan di bagian impor atas:
+import { CatalogView } from './components/CatalogView';
+import { EventDetailView } from './components/EventDetailView';
+import { AuthView } from './components/AuthView';
+import { CartDrawer } from './components/CartDrawer';
+import { CheckoutModal } from './components/CheckoutModal';
+import { TicketsHistoryView } from './components/TicketsHistoryView';
 import { AdminDashboardView } from './components/AdminDashboardView';
 import { GateScannerView } from './components/GateScannerView';
 import { Alert } from './components/ui/alert';

@@ -36,6 +36,9 @@ export const TicketsHistoryView: React.FC<TicketsHistoryViewProps> = ({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // State filter status tiket untuk menyaring daftar berdasarkan tab yang dipilih
+  const [filter, setFilter] = useState<'ALL' | 'VALID' | 'USED'>('ALL');
+
   // Mengambil daftar tiket berdasarkan email pembelian dari endpoint GET /api/tickets
   const fetchTickets = async (targetEmail: string) => {
     if (!targetEmail.trim()) return;
@@ -58,6 +61,11 @@ export const TicketsHistoryView: React.FC<TicketsHistoryViewProps> = ({
   useEffect(() => {
     if (defaultEmail) fetchTickets(defaultEmail);
   }, [defaultEmail]);
+
+  // Menyaring daftar tiket sesuai filter status yang sedang aktif
+  const filteredTickets = tickets.filter((t) =>
+    filter === 'ALL' ? true : t.status === filter,
+  );
 
   return (
     <section className="space-y-6 animate-fade-in">
@@ -99,6 +107,41 @@ export const TicketsHistoryView: React.FC<TicketsHistoryViewProps> = ({
       {/* Indikator pesan error atau status memuat saat permintaan API berjalan */}
       {error && <p className="text-sm text-red-400">{error}</p>}
       {loading && <p className="text-sm text-slate-400">Memuat tiket...</p>}
+
+      {/* Grid kartu e-ticket berisi status badge, judul acara, kategori tiket, pemegang, dan kode unik */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        {filteredTickets.map((t) => (
+          <article
+            key={t.id}
+            className="flex flex-col items-center gap-5 rounded-3xl border border-slate-800 bg-slate-900 p-5 sm:flex-row"
+          >
+            <div className="min-w-0 flex-1 space-y-2 text-center sm:text-left">
+              <span
+                className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                  t.status === 'VALID'
+                    ? 'bg-emerald-500/15 text-emerald-400'
+                    : t.status === 'USED'
+                      ? 'bg-slate-700 text-slate-300'
+                      : 'bg-red-500/15 text-red-400'
+                }`}
+              >
+                {t.status === 'VALID'
+                  ? 'AKTIF · Siap Digunakan'
+                  : t.status === 'USED'
+                    ? 'TERPAKAI'
+                    : 'DIBATALKAN'}
+              </span>
+              <h2 className="text-lg font-bold text-white">
+                {t.ticketTier.event.title}
+              </h2>
+              <p className="text-xs font-semibold text-orange-400">
+                {t.ticketTier.name} · {t.holderName}
+              </p>
+              <p className="font-mono text-xs text-slate-300">{t.ticketCode}</p>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
   );
 };

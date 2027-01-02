@@ -9,6 +9,9 @@ interface AuthViewProps {
 }
 
 export const AuthView: React.FC<AuthViewProps> = ({ onSuccess, onCancel }) => {
+  // State untuk menentukan tab aktif antara mode login atau registrasi
+  const [mode, setMode] = useState<'login' | 'register'>('login');
+
   // State terkontrol untuk menampung kredensial login pengguna
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -23,6 +26,24 @@ export const AuthView: React.FC<AuthViewProps> = ({ onSuccess, onCancel }) => {
         <p className="mt-1 text-sm text-slate-400">
           Kelola pesanan dan akses e-ticket Anda.
         </p>
+
+        {/* Tab switcher untuk berpindah antara mode masuk dan daftar akun */}
+        <div className="mt-5 grid grid-cols-2 rounded-xl bg-slate-950 p-1">
+          {(['login', 'register'] as const).map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setMode(tab)}
+              className={`rounded-lg py-2 text-xs font-semibold transition ${
+                mode === tab
+                  ? 'bg-orange-500 text-slate-950'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              {tab === 'login' ? 'Masuk' : 'Daftar Akun'}
+            </button>
+          ))}
+        </div>
 
         <form className="mt-6 space-y-4">
           {/* Field input email */}

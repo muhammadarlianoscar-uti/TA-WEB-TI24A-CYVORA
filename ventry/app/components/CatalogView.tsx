@@ -114,7 +114,6 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         </div>
       </div>
 
-      {/* menambahkan cabang kondisi empty state saat hasil filter kosong */}
       {/* Menampilkan kondisi loading, error pengambilan data, atau grid kartu acara */}
       {loading ? (
         // Tiga kartu skeleton animasi agar tata letak tidak melompat saat data masih diambil
@@ -160,7 +159,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
       ) : (
 
-      {/* Grid responsif kartu acara dari hasil filter kategori dan pencarian */}
+    //   Grid responsif kartu acara dari hasil filter kategori dan pencarian
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filteredEvents.map((ev) => {
           const minPrice = ev.tiers.length

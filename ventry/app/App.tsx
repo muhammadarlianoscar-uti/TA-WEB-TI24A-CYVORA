@@ -58,6 +58,17 @@ export default function App() {
   const [loadingEvents, setLoadingEvents] = useState(true);
   const [eventsError, setEventsError] = useState<string | null>(null);
 
+  // State acara terpilih, status modal checkout, email pembeli terakhir, dan notifikasi toast
+  const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [lastBuyerEmail, setLastBuyerEmail] = useState('');
+  const [toast, setToast] = useState<string | null>(null);
+
+  // Menampilkan pesan notifikasi toast sementara selama 3 detik di pojok kanan bawah
+  const showToast = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(null), 3000);
+
   // Mengambil daftar acara dari GET /api/events beserta dukungan filter pencarian dan kategori.
   const loadEvents = useCallback(async (search = '', category = 'all') => {
     try {

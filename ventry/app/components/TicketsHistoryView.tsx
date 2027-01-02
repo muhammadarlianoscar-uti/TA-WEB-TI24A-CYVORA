@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Calendar, MapPin, Search } from 'lucide-react';
+import { QrCodeCanvas } from './QrCodeCanvas';
 
 // Struktur data tiket yang diterima dari endpoint GET /api/tickets
 interface TicketRecord {
@@ -38,6 +39,9 @@ export const TicketsHistoryView: React.FC<TicketsHistoryViewProps> = ({
 
   // State filter status tiket untuk menyaring daftar berdasarkan tab yang dipilih
   const [filter, setFilter] = useState<'ALL' | 'VALID' | 'USED'>('ALL');
+
+  // State tiket yang sedang dipilih untuk ditampilkan pada modal zoom QR Code
+  const [zoomTicket, setZoomTicket] = useState<TicketRecord | null>(null);
 
   // Mengambil daftar tiket berdasarkan email pembelian dari endpoint GET /api/tickets
   const fetchTickets = async (targetEmail: string) => {
@@ -115,6 +119,15 @@ export const TicketsHistoryView: React.FC<TicketsHistoryViewProps> = ({
             key={t.id}
             className="flex flex-col items-center gap-5 rounded-3xl border border-slate-800 bg-slate-900 p-5 sm:flex-row"
           >
+            {/* Tombol pembungkus QR Code agar dapat diklik untuk memperbesar tampilan */}
+            <button
+              type="button"
+              onClick={() => setZoomTicket(t)}
+              className="shrink-0 transition hover:scale-105"
+              title="Perbesar QR Code"
+            >
+              <QrCodeCanvas value={t.ticketCode} size={130} />
+            </button>
             <div className="min-w-0 flex-1 space-y-2 text-center sm:text-left">
               <span
                 className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${

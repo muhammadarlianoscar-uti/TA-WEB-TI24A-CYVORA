@@ -114,7 +114,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         </div>
       </div>
 
-      {/* Menampilkan skeleton placeholder saat data acara masih dimuat, atau grid kartu saat siap */}
+      {/* Menampilkan kondisi loading, error pengambilan data, atau grid kartu acara */}
       {loading ? (
         // Tiga kartu skeleton animasi agar tata letak tidak melompat saat data masih diambil
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -125,6 +125,19 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             />
           ))}
         </div>
+      ) : error ? (
+        // Tampilan error API dengan tombol untuk memicu ulang fetch daftar acara lewat onRetry
+        <div className="rounded-2xl border border-red-500/30 bg-red-950/20 p-8 text-center">
+          <p className="text-sm text-red-300">{error}</p>
+          <button
+            type="button"
+            onClick={onRetry}
+            className="mt-4 rounded-xl bg-orange-500 px-4 py-2 text-xs font-semibold text-slate-950"
+          >
+            Coba Muat Ulang
+          </button>
+        </div>
+        // [AKHIR BARU - COMMIT 2/3]
       ) : (
 
       {/* Grid responsif kartu acara dari hasil filter kategori dan pencarian */}

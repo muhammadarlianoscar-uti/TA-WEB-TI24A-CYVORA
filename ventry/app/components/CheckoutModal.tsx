@@ -172,41 +172,39 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </div>
           )}
 
-          {/* Ringkasan identitas pembeli dan tombol kembali untuk tahap konfirmasi */}
+          {/* Ringkasan identitas pembeli, pesan error API, serta aksi ubah data dan bayar */}
           {step === 'confirm' && (
-            <div className="space-y-3">
-              <div className="space-y-1.5 rounded-2xl border border-slate-800 bg-slate-900 p-4 text-xs text-slate-300">
-                <p className="text-sm font-bold text-white">
-                  Konfirmasi Data Pembeli
+            <div className="space-y-4">
+              <div className="rounded-xl border border-slate-800 bg-slate-900 p-3 text-xs text-slate-300">
+                <p>
+                  <span className="text-slate-500">Pembeli:</span> {buyerName}
                 </p>
-                <div className="flex justify-between gap-4">
-                  <span className="text-slate-400">Nama</span>
-                  <span className="text-right font-medium text-white">
-                    {buyerName.trim()}
-                  </span>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <span className="text-slate-400">Email</span>
-                  <span className="truncate text-right font-medium text-white">
-                    {buyerEmail.trim()}
-                  </span>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <span className="text-slate-400">No. HP / WA</span>
-                  <span className="text-right font-medium text-white">
-                    {buyerPhone.trim()}
-                  </span>
-                </div>
+                <p>
+                  <span className="text-slate-500">Email:</span> {buyerEmail}
+                </p>
+                <p>
+                  <span className="text-slate-500">No. HP:</span> {buyerPhone}
+                </p>
               </div>
-
-              <div className="flex gap-3">
+              {errorMsg && <p className="text-xs text-red-400">{errorMsg}</p>}
+              
+              <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => setStep('form')}
-                  className="flex-1 rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-800"
+                  className="flex-1 rounded-xl border border-slate-700 py-2.5 text-xs font-semibold text-slate-300"
                 >
                   Ubah Data
                 </button>
+                <button
+                type="button"
+                disabled={submitting}
+                onClick={handleConfirmOrder}
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-orange-500 py-2.5 text-xs font-bold text-slate-950 disabled:opacity-60"
+              >
+                {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+                Bayar & Terbitkan Tiket
+              </button>
               </div>
             </div>
           )}

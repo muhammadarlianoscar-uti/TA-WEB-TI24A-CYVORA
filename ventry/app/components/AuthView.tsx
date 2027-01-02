@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
 import { UserProfile } from '../types/ventry';
+import { ventryApi } from '../lib/api';
 
 // Kontrak props untuk meneruskan hasil autentikasi dan aksi batal ke komponen induk
 interface AuthViewProps {
@@ -26,6 +27,9 @@ export const AuthView: React.FC<AuthViewProps> = ({ onSuccess, onCancel }) => {
   // State untuk menyimpan pesan error validasi atau autentikasi yang akan ditampilkan ke pengguna
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  // State penanda proses request autentikasi sedang berlangsung
+  const [submitting, setSubmitting] = useState(false);
+
   // Memvalidasi input form di sisi klien sebelum data dikirim ke API; mengembalikan pesan error atau null jika valid
   const validateForm = (): string | null => {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -40,6 +44,48 @@ export const AuthView: React.FC<AuthViewProps> = ({ onSuccess, onCancel }) => {
         return 'Konfirmasi password tidak cocok.';
     }
     return null;
+  };
+
+  // Memproses submit form: validasi input, panggil API login atau register, lalu teruskan user & token ke induk
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const validationError = validateForm();
+    if (validationError) {
+      setErrorMsg(validationError);
+      return;
+    }
+
+    try {
+      setSubmitting(true);
+      setErrorMsg(null);
+      let result: { user: UserProfile; token: string };
+
+      if (mode === 'login') {
+        result = await ventryApi.login(email.trim(), password);
+      } else {
+        // Endpoint register dipanggil langsung lewat proxy /api agar file app/lib/api.ts tidak perlu diubah
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name.trim(),
+            email: email.trim(),
+            password,
+          }),
+        });
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => null);
+          throw new Error(errBody?.error?.message || 'Registrasi gagal.');
+        }
+        result = await res.json();
+      }
+
+      onSuccess(result.user, result.token);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Autentikasi gagal.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -68,7 +114,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onSuccess, onCancel }) => {
           ))}
         </div>
 
-        <form className="mt-6 space-y-4">
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {/* Field Nama Lengkap hanya dirender saat mode registrasi aktif */}
           {mode === 'register' && (
             <div>

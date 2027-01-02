@@ -71,7 +71,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             <Sparkles className="h-3.5 w-3.5" />
             Musim Konser & Festival 2026–2027
           </span>
-          <h1 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-3 max-w-2xl text-2xl font-extrabold tracking-tight text-white sm:text-5xl">
             Experience Live Music Like Never Before
           </h1>
           <p className="mt-2 max-w-xl text-sm text-slate-300 sm:text-base">

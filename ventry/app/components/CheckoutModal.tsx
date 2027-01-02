@@ -118,6 +118,16 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 onChange={(e) => setBuyerPhone(e.target.value)}
                 className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-orange-500 focus:outline-none"
               />
+
+              {/* Tampilkan pesan error bila validasi gagal dan tombol lanjut ke tahap konfirmasi */}
+              {errorMsg && <p className="text-xs text-red-400">{errorMsg}</p>}
+              <button
+                type="button"
+                onClick={handleProceedToConfirm}
+                className="w-full rounded-xl bg-orange-500 py-2.5 text-sm font-bold text-slate-950 hover:bg-orange-400"
+              >
+                Lanjut Konfirmasi
+              </button>
             </div>
           )}
         </div>

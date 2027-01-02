@@ -208,6 +208,29 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </div>
             </div>
           )}
+
+          {/* Tampilan konfirmasi sukses setelah seluruh pesanan berhasil dikirim ke API */}
+          {step === 'success' && (
+            <div className="space-y-4 py-4 text-center">
+              <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
+              <h3 className="text-lg font-bold text-white">
+                Pesanan Berhasil!
+              </h3>
+              <p className="text-xs text-slate-400">
+                E-ticket QR Code Anda telah diterbitkan untuk {buyerEmail}.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  onOrderSuccess(buyerEmail.trim());
+                  setStep('form');
+                }}
+                className="w-full rounded-xl bg-orange-500 py-2.5 text-sm font-bold text-slate-950"
+              >
+                Lihat Tiket Saya
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>

@@ -230,6 +230,14 @@ export const AuthView: React.FC<AuthViewProps> = ({ onSuccess, onCancel }) => {
           >
             Kembali ke Katalog
           </button>
+
+          {/* Informasi akun seed untuk mempermudah pengujian lokal peran Admin dan Staff */}
+          <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-[11px] text-slate-400">
+            <p className="font-semibold text-slate-300">Akun pengujian lokal (seed):</p>
+            <p>Admin: admin@ventry.id / password123</p>
+            <p>Staff Gate: staff@ventry.id / password123</p>
+          </div>
+
         </form>
       </div>
     </section>

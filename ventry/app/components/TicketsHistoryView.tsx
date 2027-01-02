@@ -73,6 +73,7 @@ export const TicketsHistoryView: React.FC<TicketsHistoryViewProps> = ({
         <form
           onSubmit={(e) => {
             e.preventDefault();
+            fetchTickets(emailInput);
           }}
           className="flex w-full gap-2 md:w-auto"
         >

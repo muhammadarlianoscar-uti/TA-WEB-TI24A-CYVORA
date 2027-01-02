@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { CartItem } from '../types/ventry';
 import { EventImage } from './EventImage';
@@ -29,6 +29,16 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   onRemoveItem,
   onCheckout,
 }) => {
+  // Menutup panel keranjang saat pengguna menekan tombol Escape, dan membersihkan listener saat ditutup
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   // Jangan merender panel ke DOM saat keranjang sedang tertutup
   if (!isOpen) return null;
 
@@ -38,7 +48,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       {/* Overlay backdrop gelap di belakang panel drawer */}
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+      <div
+        onClick={onClose}
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+      />
 
       {/* Panel slide-over di sisi kanan layar */}
       <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-slate-800 bg-slate-950 shadow-2xl">

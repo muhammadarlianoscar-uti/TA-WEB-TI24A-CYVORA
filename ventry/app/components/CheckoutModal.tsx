@@ -27,7 +27,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   onClose,
   onOrderSuccess,
 }) => {
-    // State tahapan checkout serta data identitas pembeli (default dari profil user bila sudah login)
+  // State tahapan checkout serta data identitas pembeli (default dari profil user bila sudah login)
   const [step, setStep] = useState<'form' | 'confirm' | 'success'>('form');
   const [buyerName, setBuyerName] = useState(user?.name || '');
   const [buyerEmail, setBuyerEmail] = useState(user?.email || '');
@@ -106,32 +106,46 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Overlay backdrop di belakang modal; klik area luar untuk menutup */}
-      <div onClick={onClose} className="absolute inset-0 bg-black/70 backdrop-blur-sm"/>
+      <div
+        onClick={onClose}
+        className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+      />
 
       {/* Kontainer utama modal checkout */}
       <div className="relative z-10 w-full max-w-lg animate-fade-in rounded-3xl border border-slate-800 bg-slate-950 p-6 shadow-2xl">
         {/* Header modal dengan judul dan tombol tutup */}
         <div className="flex items-center justify-between border-b border-slate-800 pb-4">
           <h2 className="text-lg font-bold text-white">Checkout Tiket</h2>
-          <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800">
-            <X className="h-5 w-5"/>
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800"
+          >
+            <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Isi modal: ringkasan pesanan dan total pembayaran */}
-        <div className="mt-4 space-y-4>
+        <div className="mt-4 space-y-4">
           <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 text-xs">
             {items.map((item) => (
-              <div key={item.ticketTierId} className="flex justify-between py-1 text-slate-300">
+              <div
+                key={item.ticketTierId}
+                className="flex justify-between py-1 text-slate-300"
+              >
                 <span>
                   {item.eventTitle} — {item.tierName} × {item.quantity}
                 </span>
-                <span className="font-semibold text-white">{formatRupiah(item.unitPrice * item.quantity)}</span>
+                <span className="font-semibold text-white">
+                  {formatRupiah(item.unitPrice * item.quantity)}
+                </span>
               </div>
             ))}
             <div className="mt-2 flex justify-between border-t border-slate-800 pt-2 text-sm font-bold text-white">
               <span>Total Pembayaran</span>
-              <span>{formatRupiah(totalAmount)}</span>
+              <span className="text-orange-400">
+                {formatRupiah(totalAmount)}
+              </span>
             </div>
           </div>
 
@@ -187,7 +201,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </p>
               </div>
               {errorMsg && <p className="text-xs text-red-400">{errorMsg}</p>}
-              
+
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -197,14 +211,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   Ubah Data
                 </button>
                 <button
-                type="button"
-                disabled={submitting}
-                onClick={handleConfirmOrder}
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-orange-500 py-2.5 text-xs font-bold text-slate-950 disabled:opacity-60"
-              >
-                {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-                Bayar & Terbitkan Tiket
-              </button>
+                  type="button"
+                  disabled={submitting}
+                  onClick={handleConfirmOrder}
+                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-orange-500 py-2.5 text-xs font-bold text-slate-950 disabled:opacity-60"
+                >
+                  {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+                  Bayar & Terbitkan Tiket
+                </button>
               </div>
             </div>
           )}

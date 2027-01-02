@@ -31,6 +31,34 @@ export const TicketsHistoryView: React.FC<TicketsHistoryViewProps> = ({
   // State input email pembeli pada formulir pencarian tiket
   const [emailInput, setEmailInput] = useState(defaultEmail);
 
+  // State daftar tiket, indikator pemuatan, dan pesan error saat mengambil data dari API
+  const [tickets, setTickets] = useState<TicketRecord[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Mengambil daftar tiket berdasarkan email pembelian dari endpoint GET /api/tickets
+  const fetchTickets = async (targetEmail: string) => {
+    if (!targetEmail.trim()) return;
+    try {
+      setLoading(true);
+      setError(null);
+      const res = await fetch(
+        `/api/tickets?email=${encodeURIComponent(targetEmail.trim())}`,
+      );
+      if (!res.ok) throw new Error('Gagal memuat riwayat tiket.');
+      setTickets(await res.json());
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Terjadi kesalahan.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Memuat riwayat tiket otomatis bila prop defaultEmail tersedia (mis. setelah checkout sukses)
+  useEffect(() => {
+    if (defaultEmail) fetchTickets(defaultEmail);
+  }, [defaultEmail]);
+
   return (
     <section className="space-y-6 animate-fade-in">
       {/* Header halaman dan formulir pencarian tiket berdasarkan email checkout */}

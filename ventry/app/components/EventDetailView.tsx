@@ -40,7 +40,7 @@ export const EventDetailView: React.FC<EventDetailViewProps> = ({
 
       {/* Layout grid 12 kolom: detail acara di sisi kiri (7) dan wadah panel tiket di sisi kanan (5) */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-7" />
+        <div className="space-y-5 lg:col-span-7">
 
         {/* Poster utama acara dengan sudut membulat */}
         <EventImage
@@ -79,7 +79,6 @@ export const EventDetailView: React.FC<EventDetailViewProps> = ({
         </div>
         </div>
 
-        {/* mengganti placeholder tier-panel dengan panel daftar kategori tiket */}
         {/* Panel samping daftar kategori tiket beserta harga Rupiah dan indikator sisa kuota */}
         <aside className="space-y-4 rounded-3xl border border-slate-800 bg-slate-900 p-6 lg:col-span-5 lg:self-start">
           <h2 className="text-lg font-bold text-white">Pilih Kategori Tiket</h2>
@@ -150,6 +149,7 @@ export const EventDetailView: React.FC<EventDetailViewProps> = ({
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
+                        </div>
 
                         {/* Tombol tambah ke keranjang sekaligus menampilkan subtotal dinamis */}
                       <button
@@ -172,7 +172,6 @@ export const EventDetailView: React.FC<EventDetailViewProps> = ({
                         Tambah · {formatRupiah(tier.price * qty)}
                       </button>
                       </div>
-                    </div>
                   )}
                 </div>
               );

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShoppingBag, X } from 'lucide-react';
+import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { CartItem } from '../types/ventry';
 import { EventImage } from './EventImage';
 
@@ -74,6 +74,43 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <p className="mt-1 text-xs font-semibold text-orange-400">
                   {formatRupiah(item.unitPrice)}
                 </p>
+
+                {/* Kontrol pengubah kuantitas (-/+) dengan batas kuota dan tombol hapus item */}
+                <div className="mt-2 flex items-center justify-between">
+                  <div className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-950 p-0.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onUpdateQty(item.ticketTierId, item.quantity - 1)
+                      }
+                      className="rounded p-1 text-slate-300 hover:bg-slate-800"
+                    >
+                      <Minus className="h-3 w-3" />
+                    </button>
+                    <span className="w-5 text-center text-xs font-bold text-white">
+                      {item.quantity}
+                    </span>
+                    {/* Nonaktifkan penambahan bila kuantitas sudah mencapai batas sisa kuota */}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onUpdateQty(item.ticketTierId, item.quantity + 1)
+                      }
+                      disabled={item.quantity >= item.maxQuota}
+                      className="rounded p-1 text-slate-300 hover:bg-slate-800 disabled:opacity-40"
+                    >
+                      <Plus className="h-3 w-3" />
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onRemoveItem(item.ticketTierId)}
+                    className="rounded p-1 text-slate-400 hover:text-red-400"
+                    title="Hapus item"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
             </div>
           ))}

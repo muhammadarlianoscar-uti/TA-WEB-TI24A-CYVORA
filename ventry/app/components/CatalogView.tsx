@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { EventItem } from '../types/ventry';
 import { EventImage } from './EventImage';
@@ -23,6 +23,16 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
 
+  // Menyusun daftar kategori unik dari data acara dengan opsi default "Semua Acara"
+  const categories = useMemo(() => {
+    const unique = new Map<string, string>();
+    events.forEach((ev) => unique.set(ev.category.slug, ev.category.name));
+    return [
+      { slug: 'all', name: 'Semua Acara' },
+      ...Array.from(unique, ([slug, name]) => ({ slug, name })),
+    ];
+  }, [events]);
+
   return (
     <section className="space-y-10 animate-fade-in">
       {/* Hero Banner utama dengan poster konser, overlay gradasi, badge, dan judul promosi */}
@@ -45,6 +55,27 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             Temukan jadwal konser terbaru, pilih kategori tiket terbaik, dan
             dapatkan e-ticket QR resmi instan.
           </p>
+        </div>
+      </div>
+
+      {/* Bar kontrol filter katalog acara */}
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        {/* Tombol pill kategori yang dapat digeser horizontal pada layar kecil */}
+        <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+          {categories.map((cat) => (
+            <button
+              key={cat.slug}
+              type="button"
+              onClick={() => setActiveCategory(cat.slug)}
+              className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition ${
+                activeCategory === cat.slug
+                  ? 'bg-orange-500 text-slate-950'
+                  : 'border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500'
+              }`}
+            >
+              {cat.name}
+            </button>
+          ))}
         </div>
       </div>
     </section>

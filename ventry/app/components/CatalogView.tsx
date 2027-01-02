@@ -48,6 +48,14 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     });
   }, [events, search, activeCategory]);
 
+  // Memformat nominal angka ke format mata uang Rupiah tanpa angka desimal
+  const formatRupiah = (amount: number) =>
+    new Intl.NumberFormat('id-ID', {
+      style: 'currency',
+      currency: 'IDR',
+      maximumFractionDigits: 0,
+    }).format(amount);
+
   return (
     <section className="space-y-10 animate-fade-in">
       {/* Hero Banner utama dengan poster konser, overlay gradasi, badge, dan judul promosi */}
@@ -106,9 +114,27 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         </div>
       </div>
 
+      {/* Menampilkan skeleton placeholder saat data acara masih dimuat, atau grid kartu saat siap */}
+      {loading ? (
+        // Tiga kartu skeleton animasi agar tata letak tidak melompat saat data masih diambil
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[1, 2, 3].map((n) => (
+            <div
+              key={n}
+              className="h-80 animate-pulse rounded-2xl border border-slate-800 bg-slate-900"
+            />
+          ))}
+        </div>
+      ) : (
+
       {/* Grid responsif kartu acara dari hasil filter kategori dan pencarian */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {filteredEvents.map((ev) => (
+        {filteredEvents.map((ev) => {
+          const minPrice = ev.tiers.length
+            ? Math.min(...ev.tiers.map((t) => t.price))
+            : 0;
+        
+        return (
           <article
             key={ev.id}
             onClick={() => onSelectEvent(ev)}
@@ -147,10 +173,27 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                   </span>
                 </p>
               </div>
+
+              {/* Footer kartu: menampilkan estimasi harga tiket termurah dan badge ajakan pilih tiket */}
+                <div className="flex items-center justify-between border-t border-slate-800 pt-3">
+                  <div>
+                    <p className="text-[10px] uppercase tracking-wider text-slate-500">
+                      Mulai dari
+                    </p>
+                    <p className="text-sm font-bold text-white">
+                      {formatRupiah(minPrice)}
+                    </p>
+                  </div>
+                  <span className="rounded-lg bg-orange-500/15 px-3 py-1.5 text-xs font-semibold text-orange-400">
+                    Pilih Tiket
+                  </span>
+                </div>
             </div>
           </article>
+        );
         ))}
       </div>
+    )}
     </section>
   );
 };

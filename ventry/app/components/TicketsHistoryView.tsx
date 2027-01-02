@@ -201,6 +201,36 @@ export const TicketsHistoryView: React.FC<TicketsHistoryViewProps> = ({
           </article>
         ))}
       </div>
+
+      {/* Modal perbesar QR Code beserta tombol unduh PNG saat kartu tiket diklik */}
+      {zoomTicket && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            onClick={() => setZoomTicket(null)}
+            className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+          />
+          <div className="relative z-10 flex w-full max-w-xs flex-col items-center gap-3 rounded-3xl border border-slate-800 bg-slate-950 p-6">
+            <button
+              type="button"
+              onClick={() => setZoomTicket(null)}
+              className="self-end rounded-lg p-1 text-slate-400 hover:bg-slate-800"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <p className="text-center text-sm font-bold text-white">
+              {zoomTicket.ticketTier.event.title}
+            </p>
+            <QrCodeCanvas
+              value={zoomTicket.ticketCode}
+              size={220}
+              allowDownload
+            />
+            <p className="font-mono text-xs text-orange-400">
+              {zoomTicket.ticketCode}
+            </p>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

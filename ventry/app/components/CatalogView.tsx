@@ -221,9 +221,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                   </span>
                 </div>
             </div>
-          </article>
+                    </article>
         );
-        ))}
+        })}
       </div>
     )}
     </section>

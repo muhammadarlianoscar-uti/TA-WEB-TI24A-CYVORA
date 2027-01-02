@@ -11,6 +11,14 @@ interface CheckoutModalProps {
   onOrderSuccess: (buyerEmail: string) => void;
 }
 
+// Memformat nominal angka ke format mata uang Rupiah tanpa angka desimal
+const formatRupiah = (amount: number) =>
+  new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    maximumFractionDigits: 0,
+  }).format(amount);
+
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   isOpen,
   items,
@@ -20,6 +28,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 }) => {
   // Jangan merender modal ke DOM saat sedang tertutup
   if (!isOpen) return null;
+
+  // Menghitung total pembayaran dari seluruh item tiket di keranjang
+  const totalAmount = items.reduce(
+    (sum, item) => sum + item.unitPrice * item.quantity,
+    0,
+  );
 
   return (
     <div>
@@ -34,6 +48,24 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           <button type="button" onClick={onClose}>
             <X />
           </button>
+        </div>
+
+        {/* Isi modal: ringkasan pesanan dan total pembayaran */}
+        <div>
+          <div>
+            {items.map((item) => (
+              <div key={item.ticketTierId}>
+                <span>
+                  {item.eventTitle} — {item.tierName} × {item.quantity}
+                </span>
+                <span>{formatRupiah(item.unitPrice * item.quantity)}</span>
+              </div>
+            ))}
+            <div>
+              <span>Total Pembayaran</span>
+              <span>{formatRupiah(totalAmount)}</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>

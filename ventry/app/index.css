@@ -9,6 +9,10 @@
   --ventry-accent-hover: #ea580c;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--ventry-bg);

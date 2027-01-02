@@ -114,6 +114,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         </div>
       </div>
 
+      {/* menambahkan cabang kondisi empty state saat hasil filter kosong */}
       {/* Menampilkan kondisi loading, error pengambilan data, atau grid kartu acara */}
       {loading ? (
         // Tiga kartu skeleton animasi agar tata letak tidak melompat saat data masih diambil
@@ -137,7 +138,26 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             Coba Muat Ulang
           </button>
         </div>
-        // [AKHIR BARU - COMMIT 2/3]
+
+        ) : filteredEvents.length === 0 ? (
+
+        // Tampilan empty state saat tidak ada acara yang cocok, lengkap dengan tombol reset filter
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-10 text-center">
+          <p className="text-sm font-medium text-slate-300">
+            Tidak ada acara yang cocok dengan pencarian Anda.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setSearch('');
+              setActiveCategory('all');
+            }}
+            className="mt-4 rounded-xl border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800"
+          >
+            Reset Filter
+          </button>
+        </div>
+
       ) : (
 
       {/* Grid responsif kartu acara dari hasil filter kategori dan pencarian */}

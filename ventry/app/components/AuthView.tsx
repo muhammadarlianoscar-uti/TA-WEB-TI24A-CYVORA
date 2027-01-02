@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
-import { AlertCircle, Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
+import {
+  AlertCircle,
+  Eye,
+  EyeOff,
+  Loader2,
+  Lock,
+  Mail,
+  User,
+} from 'lucide-react';
 import { UserProfile } from '../types/ventry';
 import { ventryApi } from '../lib/api';
 
@@ -204,6 +212,24 @@ export const AuthView: React.FC<AuthViewProps> = ({ onSuccess, onCancel }) => {
             </div>
           )}
 
+          {/* Tombol submit dengan indikator spinner dan nonaktif sementara selama request berlangsung */}
+          <button
+            type="submit"
+            disabled={submitting}
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 py-2.5 text-sm font-semibold text-slate-950 hover:bg-orange-400 disabled:opacity-60"
+          >
+            {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+            {mode === 'login' ? 'Masuk Sekarang' : 'Buat Akun Baru'}
+          </button>
+
+          {/* Tombol sekunder untuk membatalkan proses login dan kembali ke halaman katalog */}
+          <button
+            type="button"
+            onClick={onCancel}
+            className="w-full py-1 text-center text-xs text-slate-400 hover:text-white"
+          >
+            Kembali ke Katalog
+          </button>
         </form>
       </div>
     </section>

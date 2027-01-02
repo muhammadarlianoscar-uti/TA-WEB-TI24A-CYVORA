@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
 import { UserProfile } from '../types/ventry';
 
 // Kontrak props untuk meneruskan hasil autentikasi dan aksi batal ke komponen induk
@@ -11,6 +11,10 @@ interface AuthViewProps {
 export const AuthView: React.FC<AuthViewProps> = ({ onSuccess, onCancel }) => {
   // State untuk menentukan tab aktif antara mode login atau registrasi
   const [mode, setMode] = useState<'login' | 'register'>('login');
+
+  // State terkontrol untuk data tambahan khusus mode registrasi
+  const [name, setName] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
 
   // State terkontrol untuk menampung kredensial login pengguna
   const [email, setEmail] = useState('');
@@ -46,6 +50,25 @@ export const AuthView: React.FC<AuthViewProps> = ({ onSuccess, onCancel }) => {
         </div>
 
         <form className="mt-6 space-y-4">
+          {/* Field Nama Lengkap hanya dirender saat mode registrasi aktif */}
+          {mode === 'register' && (
+            <div>
+              <label className="mb-1.5 block text-xs font-medium text-slate-300">
+                Nama Lengkap
+              </label>
+              <div className="relative">
+                <User className="absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Nama sesuai identitas"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2 pl-10 pr-3 text-sm text-white placeholder-slate-500 focus:border-orange-500 focus:outline-none"
+                />
+              </div>
+            </div>
+          )}
+
           {/* Field input email */}
           <div>
             <label className="mb-1.5 block text-xs font-medium text-slate-300">
@@ -91,6 +114,22 @@ export const AuthView: React.FC<AuthViewProps> = ({ onSuccess, onCancel }) => {
               </button>
             </div>
           </div>
+
+          {/* Field Konfirmasi Password hanya dirender saat mode registrasi aktif */}
+          {mode === 'register' && (
+            <div>
+              <label className="mb-1.5 block text-xs font-medium text-slate-300">
+                Konfirmasi Password
+              </label>
+              <input
+                type="password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Ulangi password"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-orange-500 focus:outline-none"
+              />
+            </div>
+          )}
         </form>
       </div>
     </section>

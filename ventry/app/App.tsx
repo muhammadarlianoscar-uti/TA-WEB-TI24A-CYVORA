@@ -149,7 +149,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-950 text-white">
       <main className="mx-auto max-w-6xl px-4 py-6">
-      {/* // 2. Tambahkan di dalam{' '}  */}
+      
         {activePage === 'admin' &&
           (user?.role === 'ADMIN' ? (
             <AdminDashboardView

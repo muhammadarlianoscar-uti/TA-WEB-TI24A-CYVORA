@@ -95,6 +95,10 @@ export const TicketsHistoryView: React.FC<TicketsHistoryViewProps> = ({
           </button>
         </form>
       </div>
+
+      {/* Indikator pesan error atau status memuat saat permintaan API berjalan */}
+      {error && <p className="text-sm text-red-400">{error}</p>}
+      {loading && <p className="text-sm text-slate-400">Memuat tiket...</p>}
     </section>
   );
 };

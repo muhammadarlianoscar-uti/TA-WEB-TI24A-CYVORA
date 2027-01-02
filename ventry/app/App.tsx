@@ -68,6 +68,7 @@ export default function App() {
   const showToast = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast(null), 3000);
+  };
 
   // Mengambil daftar acara dari GET /api/events beserta dukungan filter pencarian dan kategori.
   const loadEvents = useCallback(async (search = '', category = 'all') => {
@@ -109,7 +110,9 @@ export default function App() {
   // lalu membuka panel keranjang agar pengguna langsung melihat perubahan.
   const handleAddToCart = (newItem: CartItem) => {
     setCart((prev) => {
-      const idx = prev.findIndex((i) => i.ticketTierId === newItem.ticketTierId);
+      const idx = prev.findIndex(
+        (i) => i.ticketTierId === newItem.ticketTierId,
+      );
       if (idx === -1) return [...prev, newItem];
       const updated = [...prev];
       const nextQty = Math.min(
@@ -191,7 +194,7 @@ export default function App() {
             defaultEmail={lastBuyerEmail || user?.email || ''}
           />
         )}
-      
+
         {activePage === 'admin' &&
           (user?.role === 'ADMIN' ? (
             <AdminDashboardView
@@ -214,40 +217,11 @@ export default function App() {
             </Alert>
           ))}
       </main>
-      {/* Panel slide-over keranjang tiket dan aksi lanjut ke modal checkout */}
-      <CartDrawer
-        isOpen={isCartOpen}
-        items={cart}
-        onClose={() => setIsCartOpen(false)}
-        onUpdateQty={handleUpdateCartQty}
-        onRemoveItem={handleRemoveCartItem}
-        onCheckout={() => {
-          setIsCartOpen(false);
-          setIsCheckoutOpen(true);
-        }}
-      />
-
-      {/* Modal proses checkout; setelah sukses bersihkan keranjang, muat ulang kuota, dan buka halaman tiket */}
-      <CheckoutModal
-        isOpen={isCheckoutOpen}
-        items={cart}
-        user={user}
-        onClose={() => setIsCheckoutOpen(false)}
-        onOrderSuccess={(email) => {
-          setIsCheckoutOpen(false);
-          setLastBuyerEmail(email);
-          handleClearCart();
-          loadEvents();
-          setActivePage('tickets');
-          showToast('Pesanan selesai! E-ticket siap digunakan.');
-        }}
-      />
       {/* Footer informasi hak cipta platform Ventry */}
       <footer className="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
         © {new Date().getFullYear()} Ventry — Platform E-Ticketing Konser &
         Festival
       </footer>
-      {/* [AKHIR BARU - COMMIT 4/4] */}
 
       {/* Panel slide-over keranjang tiket dan aksi lanjut ke modal checkout */}
       <CartDrawer
@@ -278,7 +252,6 @@ export default function App() {
         }}
       />
 
-      {/* [BARU - COMMIT 4/4] */}
       {/* Notifikasi toast melayang di pojok kanan bawah layar */}
       {toast && (
         <div className="fixed bottom-5 right-5 z-50 rounded-xl border border-orange-500/40 bg-slate-900 px-4 py-3 text-xs font-semibold text-white shadow-xl">

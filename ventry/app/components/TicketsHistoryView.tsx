@@ -112,6 +112,30 @@ export const TicketsHistoryView: React.FC<TicketsHistoryViewProps> = ({
       {error && <p className="text-sm text-red-400">{error}</p>}
       {loading && <p className="text-sm text-slate-400">Memuat tiket...</p>}
 
+      {/* Tab filter status untuk menyaring daftar tiket (Semua, Aktif, Terpakai) */}
+      <div className="flex gap-2">
+        {(
+          [
+            ['ALL', 'Semua'],
+            ['VALID', 'Aktif'],
+            ['USED', 'Terpakai'],
+          ] as const
+        ).map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => setFilter(key)}
+            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
+              filter === key
+                ? 'bg-orange-500 text-slate-950'
+                : 'border border-slate-700 bg-slate-900 text-slate-300'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       {/* Grid kartu e-ticket berisi status badge, judul acara, kategori tiket, pemegang, dan kode unik */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         {filteredTickets.map((t) => (

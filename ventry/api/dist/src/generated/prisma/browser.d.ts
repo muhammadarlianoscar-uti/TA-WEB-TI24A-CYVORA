@@ -1,0 +1,12 @@
+import * as Prisma from './internal/prismaNamespaceBrowser.js';
+export { Prisma };
+export * as $Enums from './enums.js';
+export * from './enums.js';
+export type User = Prisma.UserModel;
+export type EventCategory = Prisma.EventCategoryModel;
+export type Event = Prisma.EventModel;
+export type TicketTier = Prisma.TicketTierModel;
+export type Order = Prisma.OrderModel;
+export type OrderItem = Prisma.OrderItemModel;
+export type Ticket = Prisma.TicketModel;
+export type SiteSetting = Prisma.SiteSettingModel;

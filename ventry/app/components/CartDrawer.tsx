@@ -32,6 +32,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   // Jangan merender panel ke DOM saat keranjang sedang tertutup
   if (!isOpen) return null;
 
+  // Menghitung total harga seluruh item yang ada di keranjang
+  const subtotal = items.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0);
+
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       {/* Overlay backdrop gelap di belakang panel drawer */}
@@ -114,6 +117,24 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Footer ringkasan subtotal dan tombol aksi menuju halaman checkout */}
+        <div className="space-y-3 border-t border-slate-800 bg-slate-900/70 p-5">
+          <div className="flex items-center justify-between text-sm">
+            <span className="text-slate-400">Subtotal</span>
+            <span className="text-lg font-extrabold text-white">
+              {formatRupiah(subtotal)}
+            </span>
+          </div>
+          <button
+            type="button"
+            disabled={items.length === 0}
+            onClick={onCheckout}
+            className="w-full rounded-xl bg-orange-500 py-3 text-sm font-bold text-slate-950 hover:bg-orange-400 disabled:opacity-50"
+          >
+            Lanjut ke Checkout
+          </button>
         </div>
       </aside>
     </div>

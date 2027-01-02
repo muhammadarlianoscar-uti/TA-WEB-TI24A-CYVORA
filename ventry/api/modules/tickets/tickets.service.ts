@@ -56,20 +56,27 @@ export class TicketsService {
 
   async scanTicket(ticketCode: string) {
     const cleanCode = ticketCode.trim().toUpperCase();
-    const ticket = await this.db.ticket.findUnique({
-      where: { ticketCode: cleanCode },
-      include: { ticketTier: { include: { event: true } } },
+    const updated = await this.db.ticket.updateMany({
+      where: { ticketCode: cleanCode, status: 'VALID' },
+      data: { status: 'USED', checkedInAt: new Date() },
     });
-    if (!ticket) throw new NotFoundException('Kode QR tiket tidak terdaftar di sistem.');
-    if (ticket.status === 'USED') {
+
+    if (updated.count === 0) {
+      const existing = await this.db.ticket.findUnique({ where: { ticketCode: cleanCode } });
+      if (!existing) {
+        throw new NotFoundException('Kode QR tiket tidak terdaftar di sistem.');
+      }
+      if (existing.status === 'CANCELLED') {
+        throw new BadRequestException(`Tiket ${cleanCode} telah DIBATALKAN dan tidak berlaku.`);
+      }
       throw new BadRequestException(
-        `Tiket ${cleanCode} SUDAH DIGUNAKAN pada ${ticket.checkedInAt?.toISOString()}`,
+        `Tiket ${cleanCode} SUDAH DIGUNAKAN pada ${existing.checkedInAt?.toISOString()}`,
       );
     }
-    return this.db.ticket.update({
-      where: { id: ticket.id },
-      data: { status: 'USED', checkedInAt: new Date() },
-      include: { ticketTier: { include: { event: true } } },
+
+    return this.db.ticket.findUnique({
+      where: { ticketCode: cleanCode },
+      include: { ticketTier: { include: { event: true } }, order: true },
     });
   }
 }

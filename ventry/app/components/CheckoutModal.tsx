@@ -26,6 +26,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   onClose,
   onOrderSuccess,
 }) => {
+    // State tahapan checkout serta data identitas pembeli (default dari profil user bila sudah login)
+  const [step, setStep] = useState<'form' | 'confirm' | 'success'>('form');
+  const [buyerName, setBuyerName] = useState(user?.name || '');
+  const [buyerEmail, setBuyerEmail] = useState(user?.email || '');
+  const [buyerPhone, setBuyerPhone] = useState('');
+
   // Jangan merender modal ke DOM saat sedang tertutup
   if (!isOpen) return null;
 
@@ -66,6 +72,33 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <span>{formatRupiah(totalAmount)}</span>
             </div>
           </div>
+
+          {/* Formulir data penerima e-ticket saat berada di langkah awal (form) */}
+          {step === 'form' && (
+            <div className="space-y-3">
+              <input
+                type="text"
+                placeholder="Nama Lengkap Pembeli"
+                value={buyerName}
+                onChange={(e) => setBuyerName(e.target.value)}
+                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-orange-500 focus:outline-none"
+              />
+              <input
+                type="email"
+                placeholder="Email Pengiriman E-Ticket"
+                value={buyerEmail}
+                onChange={(e) => setBuyerEmail(e.target.value)}
+                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-orange-500 focus:outline-none"
+              />
+              <input
+                type="tel"
+                placeholder="Nomor WhatsApp / HP (contoh: 081234567890)"
+                value={buyerPhone}
+                onChange={(e) => setBuyerPhone(e.target.value)}
+                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-orange-500 focus:outline-none"
+              />
+            </div>
+          )}
         </div>
       </div>
     </div>

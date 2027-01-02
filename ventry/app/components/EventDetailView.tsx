@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Calendar, MapPin, Minus, Plus, ShoppingBag } from 'lucide-react';
+import {
+  ArrowLeft,
+  Calendar,
+  MapPin,
+  Minus,
+  Plus,
+  ShoppingBag,
+} from 'lucide-react';
 import { CartItem, EventItem, TicketTier } from '../types/ventry';
 import { EventImage } from './EventImage';
 
@@ -41,42 +48,42 @@ export const EventDetailView: React.FC<EventDetailViewProps> = ({
       {/* Layout grid 12 kolom: detail acara di sisi kiri (7) dan wadah panel tiket di sisi kanan (5) */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-7">
+          {/* Poster utama acara dengan sudut membulat */}
+          <EventImage
+            src={event.posterUrl}
+            alt={event.title}
+            className="aspect-[16/10] w-full rounded-3xl border border-slate-800"
+          />
 
-        {/* Poster utama acara dengan sudut membulat */}
-        <EventImage
-          src={event.posterUrl}
-          alt={event.title}
-          className="aspect-[16/10] w-full rounded-3xl border border-slate-800"
-        />
-
-        {/* Informasi kategori, judul, jadwal lengkap, lokasi, dan deskripsi acara */}
-        <div>
-          <span className="rounded-full bg-orange-500/15 px-3 py-1 text-xs font-semibold text-orange-300">
-            {event.category.name}
-          </span>
-          <h1 className="mt-3 text-3xl font-extrabold text-white">
-            {event.title}
-          </h1>
-          <div className="mt-3 flex flex-wrap gap-4 text-sm text-slate-300">
-            <span className="flex items-center gap-1.5">
-              <Calendar className="h-4 w-4 text-orange-400" />
-              {new Date(event.eventDate).toLocaleString('id-ID', {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit',
-              })}
+          {/* Informasi kategori, judul, jadwal lengkap, lokasi, dan deskripsi acara */}
+          <div>
+            <span className="rounded-full bg-orange-500/15 px-3 py-1 text-xs font-semibold text-orange-300">
+              {event.category.name}
             </span>
-            <span className="flex items-center gap-1.5">
-              <MapPin className="h-4 w-4 text-orange-400" />
-              {event.venue}, {event.city}
-            </span>
+            {/* Menyesuaikan skala font dan pembungkusan kata agar judul panjang tidak memicu overflow */}
+            <h1 className="mt-3 text-2xl sm:text-3xl break-words font-extrabold text-white">
+              {event.title}
+            </h1>
+            <div className="mt-3 flex flex-wrap gap-4 text-sm text-slate-300">
+              <span className="flex items-center gap-1.5">
+                <Calendar className="h-4 w-4 text-orange-400" />
+                {new Date(event.eventDate).toLocaleString('id-ID', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <MapPin className="h-4 w-4 text-orange-400" />
+                {event.venue}, {event.city}
+              </span>
+            </div>
+            <p className="mt-4 leading-relaxed text-slate-400">
+              {event.description}
+            </p>
           </div>
-          <p className="mt-4 leading-relaxed text-slate-400">
-            {event.description}
-          </p>
-        </div>
         </div>
 
         {/* Panel samping daftar kategori tiket beserta harga Rupiah dan indikator sisa kuota */}
@@ -149,9 +156,9 @@ export const EventDetailView: React.FC<EventDetailViewProps> = ({
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
-                        </div>
+                      </div>
 
-                        {/* Tombol tambah ke keranjang sekaligus menampilkan subtotal dinamis */}
+                      {/* Tombol tambah ke keranjang sekaligus menampilkan subtotal dinamis */}
                       <button
                         type="button"
                         onClick={() =>
@@ -171,7 +178,7 @@ export const EventDetailView: React.FC<EventDetailViewProps> = ({
                         <ShoppingBag className="h-3.5 w-3.5" />
                         Tambah · {formatRupiah(tier.price * qty)}
                       </button>
-                      </div>
+                    </div>
                   )}
                 </div>
               );

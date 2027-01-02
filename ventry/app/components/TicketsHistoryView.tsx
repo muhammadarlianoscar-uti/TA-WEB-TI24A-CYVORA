@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Calendar, MapPin, Search } from 'lucide-react';
+import { Calendar, MapPin, Search, Ticket } from 'lucide-react';
 import { QrCodeCanvas } from './QrCodeCanvas';
 
 // Struktur data tiket yang diterima dari endpoint GET /api/tickets

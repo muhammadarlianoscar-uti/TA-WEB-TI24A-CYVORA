@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
 import { UserProfile } from '../types/ventry';
 import { ventryApi } from '../lib/api';
 
@@ -195,6 +195,15 @@ export const AuthView: React.FC<AuthViewProps> = ({ onSuccess, onCancel }) => {
               />
             </div>
           )}
+
+          {/* Menampilkan pesan error validasi atau kegagalan autentikasi dari API */}
+          {errorMsg && (
+            <div className="flex items-start gap-2 rounded-xl border border-red-500/40 bg-red-950/40 px-3 py-2.5 text-xs text-red-200">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+              <span>{errorMsg}</span>
+            </div>
+          )}
+
         </form>
       </div>
     </section>

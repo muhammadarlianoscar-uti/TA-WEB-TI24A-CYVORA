@@ -147,8 +147,50 @@ export default function App() {
   const handleClearCart = () => setCart([]);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
-      <main className="mx-auto max-w-6xl px-4 py-6">
+    <div className="flex min-h-screen flex-col bg-slate-950 text-white">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+        {/* Render tampilan publik berdasarkan state activePage */}
+        {activePage === 'catalog' && (
+          <CatalogView
+            events={events}
+            loading={loadingEvents}
+            error={eventsError}
+            onRetry={() => loadEvents()}
+            onSelectEvent={(ev) => {
+              setSelectedEvent(ev);
+              setActivePage('detail');
+            }}
+          />
+        )}
+
+        {activePage === 'detail' && selectedEvent && (
+          <EventDetailView
+            event={selectedEvent}
+            onBack={() => setActivePage('catalog')}
+            onAddToCart={(item) => {
+              handleAddToCart(item);
+              showToast(`${item.tierName} ditambahkan ke keranjang.`);
+            }}
+          />
+        )}
+
+        {activePage === 'auth' && (
+          <AuthView
+            onCancel={() => setActivePage('catalog')}
+            onSuccess={(loggedUser, sessionToken) => {
+              setUser(loggedUser);
+              setToken(sessionToken);
+              setActivePage('catalog');
+              showToast(`Selamat datang, ${loggedUser.name}!`);
+            }}
+          />
+        )}
+
+        {activePage === 'tickets' && (
+          <TicketsHistoryView
+            defaultEmail={lastBuyerEmail || user?.email || ''}
+          />
+        )}
       
         {activePage === 'admin' &&
           (user?.role === 'ADMIN' ? (

@@ -23,6 +23,25 @@ export const AuthView: React.FC<AuthViewProps> = ({ onSuccess, onCancel }) => {
   // State untuk mengatur apakah teks password ditampilkan atau disembunyikan
   const [showPassword, setShowPassword] = useState(false);
 
+  // State untuk menyimpan pesan error validasi atau autentikasi yang akan ditampilkan ke pengguna
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  // Memvalidasi input form di sisi klien sebelum data dikirim ke API; mengembalikan pesan error atau null jika valid
+  const validateForm = (): string | null => {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      return 'Masukkan alamat email yang valid.';
+    }
+    if (password.length < 6) {
+      return 'Password minimal terdiri dari 6 karakter.';
+    }
+    if (mode === 'register') {
+      if (name.trim().length < 2) return 'Nama lengkap wajib diisi.';
+      if (password !== confirmPassword)
+        return 'Konfirmasi password tidak cocok.';
+    }
+    return null;
+  };
+
   return (
     <section className="mx-auto max-w-md animate-fade-in py-6">
       <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-6 shadow-xl sm:p-8">

@@ -1,3 +1,4 @@
+
 {
   "openapi": "3.0.0",
   "info": {
@@ -15,22 +16,108 @@
     }
   },
   "paths": {
-    "/api/health/dog": { "get": { "summary": "Cek status server & integrasi Dog API" } },
-    "/api/auth/register": { "post": { "summary": "Registrasi akun pengguna baru" } },
-    "/api/auth/login": { "post": { "summary": "Login email/password dan dapatkan Bearer token" } },
-    "/api/auth/firebase": { "post": { "summary": "Login menggunakan Firebase ID token" } },
+    "/api/health/dog": {
+      "get": {
+        "summary": "Cek status server & integrasi Dog API"
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "summary": "Registrasi akun pengguna baru"
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "Login email/password dan dapatkan Bearer token"
+      }
+    },
+    "/api/auth/firebase": {
+      "post": {
+        "summary": "Login menggunakan Firebase ID token"
+      }
+    },
     "/api/auth/me": {
-      "get": { "summary": "Ambil profil pengguna aktif", "security": [{ "bearerAuth": [] }] },
-      "patch": { "summary": "Perbarui nama profil pengguna aktif", "security": [{ "bearerAuth": [] }] }
+      "get": {
+        "summary": "Ambil profil pengguna aktif",
+        "security": [{ "bearerAuth": [] }]
+      },
+      "patch": {
+        "summary": "Perbarui nama profil pengguna aktif",
+        "security": [{ "bearerAuth": [] }]
+      }
     },
     "/api/auth/password": {
-      "patch": { "summary": "Ganti password akun lokal", "security": [{ "bearerAuth": [] }] }
+      "patch": {
+        "summary": "Ganti password akun lokal",
+        "security": [{ "bearerAuth": [] }]
+      }
     },
-    "/api/events": { "get": { "summary": "Daftar acara dengan filter & paginasi" } },
-    "/api/events/{id}": { "get": { "summary": "Detail acara beserta sisa kuota tiap TicketTier" } },
-    "/api/orders": { "post": { "summary": "Buat pesanan tiket baru" } },
-    "/api/tickets": { "get": { "summary": "Daftar e-ticket pengguna" } },
-    "/api/tickets/scan": { "post": { "summary": "Validasi QR check-in di gerbang" } },
-    "/api/admin/summary": { "get": { "summary": "Ringkasan KPI admin", "security": [{ "bearerAuth": [] }] } }
+    "/api/events": {
+      "get": {
+        "summary": "Daftar acara dengan filter search, category, city, featured, sort, page, limit"
+      }
+    },
+    "/api/events/featured": {
+      "get": {
+        "summary": "Daftar maksimal 6 acara unggulan"
+      }
+    },
+    "/api/events/cities": {
+      "get": {
+        "summary": "Daftar kota unik dari acara terpublikasi"
+      }
+    },
+    "/api/events/categories": {
+      "get": {
+        "summary": "Daftar kategori beserta jumlah acara"
+      }
+    },
+    "/api/events/{id}": {
+      "get": {
+        "summary": "Detail acara beserta sisa kuota tiap TicketTier"
+      }
+    },
+    "/api/orders": {
+      "post": {
+        "summary": "Buat pesanan tiket atomik (mendukung guest & login)"
+      },
+      "get": {
+        "summary": "Cari riwayat pesanan berdasarkan query email"
+      }
+    },
+    "/api/orders/my": {
+      "get": {
+        "summary": "Riwayat pesanan pengguna login",
+        "security": [{ "bearerAuth": [] }]
+      }
+    },
+    "/api/orders/{orderCode}": {
+      "get": {
+        "summary": "Detail pesanan by orderCode",
+        "security": [{ "bearerAuth": [] }]
+      }
+    },
+    "/api/orders/{id}/cancel": {
+      "patch": {
+        "summary": "Batalkan pesanan & kembalikan kuota",
+        "security": [{ "bearerAuth": [] }]
+      }
+    },
+    "/api/tickets": {
+      "get": {
+        "summary": "Daftar e-ticket pengguna"
+      }
+    },
+    "/api/tickets/scan": {
+      "post": {
+        "summary": "Validasi QR check-in di gerbang"
+      }
+    },
+    "/api/admin/summary": {
+      "get": {
+        "summary": "Ringkasan KPI admin",
+        "security": [{ "bearerAuth": [] }]
+      }
+    }
   }
 }

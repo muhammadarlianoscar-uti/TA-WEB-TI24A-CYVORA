@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import { Search, Sparkles } from 'lucide-react';
 import { EventItem } from '../types/ventry';
 import { EventImage } from './EventImage';
 
@@ -32,6 +32,21 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       ...Array.from(unique, ([slug, name]) => ({ slug, name })),
     ];
   }, [events]);
+
+  // Menyaring daftar acara berdasarkan kategori aktif dan kata kunci (judul, kota, atau venue)
+  const filteredEvents = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return events.filter((ev) => {
+      const matchCat =
+        activeCategory === 'all' || ev.category.slug === activeCategory;
+      const matchSearch =
+        !q ||
+        ev.title.toLowerCase().includes(q) ||
+        ev.city.toLowerCase().includes(q) ||
+        ev.venue.toLowerCase().includes(q);
+      return matchCat && matchSearch;
+    });
+  }, [events, search, activeCategory]);
 
   return (
     <section className="space-y-10 animate-fade-in">
@@ -76,6 +91,18 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               {cat.name}
             </button>
           ))}
+        </div>
+
+        {/* Input pencarian real-time berdasarkan judul konser, venue, atau kota */}
+        <div className="relative w-full md:w-80">
+          <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-slate-400" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Cari konser, venue, atau kota..."
+            className="w-full rounded-xl border border-slate-700 bg-slate-900 py-2 pl-10 pr-4 text-sm text-white placeholder-slate-400 focus:border-orange-500 focus:outline-none"
+          />
         </div>
       </div>
     </section>

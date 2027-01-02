@@ -12,8 +12,11 @@ const STORAGE_CART_KEY = 'ventry_cart_v1';
 const STORAGE_AUTH_KEY = 'ventry_auth_v1';
 
 export default function App() {
-  // State pendukung dasar untuk navigasi dan sesi
+  // State pendukung dasar untuk navigasi halaman aktif
   const [activePage, setActivePage] = useState<ActivePage>('catalog');
+
+  // State untuk mengatur buka/tutup panel keranjang belanja
+  const [isCartOpen, setIsCartOpen] = useState(false);
 
   // Membaca profil pengguna dari localStorage saat inisialisasi agar sesi tidak hilang saat refresh
   const [user, setUser] = useState<UserProfile | null>(() => {
@@ -85,6 +88,47 @@ export default function App() {
       localStorage.removeItem(STORAGE_AUTH_KEY);
     }
   }, [user, token]);
+
+  // Menambahkan item ke keranjang atau menambah jumlahnya jika tier tiket sudah ada (dibatasi maxQuota),
+  // lalu membuka panel keranjang agar pengguna langsung melihat perubahan.
+  const handleAddToCart = (newItem: CartItem) => {
+    setCart((prev) => {
+      const idx = prev.findIndex((i) => i.ticketTierId === newItem.ticketTierId);
+      if (idx === -1) return [...prev, newItem];
+      const updated = [...prev];
+      const nextQty = Math.min(
+        updated[idx].maxQuota,
+        updated[idx].quantity + newItem.quantity,
+      );
+      updated[idx] = { ...updated[idx], quantity: nextQty };
+      return updated;
+    });
+    setIsCartOpen(true);
+  };
+
+  // Mengubah jumlah item berdasarkan ticketTierId; item otomatis dihapus jika jumlah <= 0
+  // dan dibatasi agar tidak melebihi kuota maksimal (maxQuota).
+  const handleUpdateCartQty = (ticketTierId: string, quantity: number) => {
+    if (quantity <= 0) {
+      setCart((prev) => prev.filter((i) => i.ticketTierId !== ticketTierId));
+      return;
+    }
+    setCart((prev) =>
+      prev.map((i) =>
+        i.ticketTierId === ticketTierId
+          ? { ...i, quantity: Math.min(i.maxQuota, quantity) }
+          : i,
+      ),
+    );
+  };
+
+  // Menghapus satu item dari keranjang berdasarkan ticketTierId
+  const handleRemoveCartItem = (ticketTierId: string) => {
+    setCart((prev) => prev.filter((i) => i.ticketTierId !== ticketTierId));
+  };
+
+  // Mengosongkan seluruh isi keranjang belanja
+  const handleClearCart = () => setCart([]);
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">
